@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC Analyst Roadmap — Zero to Hero in 4 Months</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #020408;
+  --bg2:      #060d14;
+  --bg3:      #0a1520;
+  --panel:    #0d1f2d;
+  --panel2:   #0f2535;
+  --border:   #1a3a52;
+  --cyan:     #00d4ff;
+  --cyan2:    #00a8cc;
+  --green:    #00ff9d;
+  --green2:   #00cc7a;
+  --orange:   #ff6b35;
+  --yellow:   #ffd60a;
+  --purple:   #a855f7;
+  --red:      #ff3366;
+  --text:     #c8e0f0;
+  --text2:    #6a9ab8;
+  --text3:    #3a6a88;
+  --glow-c:   0 0 20px rgba(0,212,255,0.4);
+  --glow-g:   0 0 20px rgba(0,255,157,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ─── SCANLINE OVERLAY ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);
+  pointer-events:none;z-index:9999;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:3px;}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, #041525 0%, var(--bg) 70%);
+  text-align:center;padding:2rem;
+}
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:gridPulse 8s ease-in-out infinite;
+}
+@keyframes gridPulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+.hero-badge{
+  font-family:'Share Tech Mono',monospace;
+  font-size:.75rem;
+  color:var(--green);
+  border:1px solid var(--green);
+  padding:.3rem .9rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:fadeDown .8s ease both;
+  position:relative;z-index:1;
+}
+.hero-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(2rem,6vw,5rem);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-.02em;
+  color:#fff;
+  position:relative;z-index:1;
+  animation:fadeDown .8s .1s ease both;
+}
+.hero-title span.c{color:var(--cyan);}
+.hero-title span.g{color:var(--green);}
+.hero-sub{
+  font-size:1.2rem;color:var(--text2);
+  margin-top:1rem;max-width:600px;
+  font-family:'Share Tech Mono',monospace;
+  animation:fadeDown .8s .2s ease both;
+  position:relative;z-index:1;
+}
+.hero-stats{
+  display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;
+  margin-top:2.5rem;
+  animation:fadeDown .8s .3s ease both;
+  position:relative;z-index:1;
+}
+.stat-pill{
+  background:rgba(0,212,255,.06);
+  border:1px solid rgba(0,212,255,.25);
+  padding:.6rem 1.4rem;
+  font-family:'Share Tech Mono',monospace;
+  font-size:.85rem;
+  color:var(--cyan);
+  position:relative;
+  overflow:hidden;
+}
+.stat-pill::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,212,255,.1),transparent);transition:.4s;}
+.stat-pill:hover::before{left:100%;}
+.stat-pill strong{font-size:1.4rem;display:block;color:#fff;font-family:'Orbitron',monospace;}
+
+.hero-nav{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  margin-top:2rem;
+  animation:fadeDown .8s .4s ease both;
+  position:relative;z-index:1;
+}
+.nav-btn{
+  padding:.65rem 1.6rem;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;border:none;text-decoration:none;
+  display:inline-block;transition:all .25s;
+}
+.nav-btn.primary{background:var(--cyan);color:#000;}
+.nav-btn.primary:hover{background:#fff;box-shadow:var(--glow-c);}
+.nav-btn.secondary{background:transparent;color:var(--green);border:1px solid var(--green);}
+.nav-btn.secondary:hover{background:rgba(0,255,157,.1);box-shadow:var(--glow-g);}
+
+/* ─── SECTION ─── */
+section{padding:5rem 1rem;}
+.container{max-width:1300px;margin:0 auto;padding:0 1.5rem;}
+.section-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:.7rem;color:var(--text3);
+  letter-spacing:.3em;text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.section-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.5rem,3vw,2.5rem);
+  font-weight:700;color:#fff;
+  margin-bottom:2.5rem;
+}
+.section-title span{color:var(--cyan);}
+
+/* ─── PHASES OVERVIEW ─── */
+#phases{background:var(--bg2);}
+.phases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;}
+.phase-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:1.8rem;
+  position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  cursor:pointer;
+}
+.phase-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.phase-card.p1::before{background:linear-gradient(90deg,var(--cyan),var(--cyan2));}
+.phase-card.p2::before{background:linear-gradient(90deg,var(--purple),#7c3aed);}
+.phase-card.p3::before{background:linear-gradient(90deg,var(--green),var(--green2));}
+.phase-card.p4::before{background:linear-gradient(90deg,var(--orange),#e55a2b);}
+.phase-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.4);box-shadow:0 12px 40px rgba(0,0,0,.4);}
+.phase-num{
+  font-family:'Orbitron',monospace;font-size:3rem;font-weight:900;
+  opacity:.1;position:absolute;top:.5rem;right:1rem;
+  color:#fff;line-height:1;
+}
+.phase-tag{
+  font-family:'Share Tech Mono',monospace;font-size:.7rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:.25rem .6rem;margin-bottom:.8rem;display:inline-block;
+}
+.p1 .phase-tag{background:rgba(0,212,255,.15);color:var(--cyan);}
+.p2 .phase-tag{background:rgba(168,85,247,.15);color:var(--purple);}
+.p3 .phase-tag{background:rgba(0,255,157,.15);color:var(--green);}
+.p4 .phase-tag{background:rgba(255,107,53,.15);color:var(--orange);}
+.phase-card h3{font-family:'Orbitron',monospace;font-size:1rem;color:#fff;margin-bottom:.5rem;letter-spacing:.05em;}
+.phase-card p{font-size:.9rem;color:var(--text2);line-height:1.5;}
+.phase-meta{margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap;}
+.meta-chip{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--text3);border:1px solid var(--border);padding:.2rem .5rem;}
+
+/* ─── DAILY TRACKER ─── */
+#tracker{background:var(--bg);}
+.tracker-controls{
+  display:flex;gap:1rem;flex-wrap:wrap;align-items:center;
+  margin-bottom:2rem;
+}
+.filter-btn{
+  padding:.4rem 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:.75rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--border);
+  color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.filter-btn:hover,.filter-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.08);}
+.search-box{
+  flex:1;min-width:200px;max-width:320px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:.45rem 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:.8rem;
+  color:var(--text);outline:none;
+}
+.search-box::placeholder{color:var(--text3);}
+.search-box:focus{border-color:var(--cyan);}
+
+.progress-bar-wrap{
+  background:var(--panel);border:1px solid var(--border);
+  padding:1rem 1.5rem;margin-bottom:2rem;
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.prog-label{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--text2);white-space:nowrap;}
+.prog-track{flex:1;min-width:200px;height:6px;background:var(--bg3);position:relative;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .5s ease;width:0%;}
+.prog-pct{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--cyan);min-width:50px;}
+
+.days-grid{display:flex;flex-direction:column;gap:.5rem;}
+
+.day-row{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-left:3px solid transparent;
+  display:grid;
+  grid-template-columns:44px 50px 90px 1fr auto;
+  gap:0;
+  align-items:stretch;
+  transition:all .2s;
+  cursor:pointer;
+  overflow:hidden;
+}
+.day-row:hover{border-color:rgba(0,212,255,.3);}
+.day-row.done{background:rgba(0,255,157,.04);border-left-color:var(--green);}
+.day-row.p1{border-left-color:var(--cyan);}
+.day-row.p2{border-left-color:var(--purple);}
+.day-row.p3{border-left-color:var(--green);}
+.day-row.p4{border-left-color:var(--orange);}
+.day-row.done.p1,.day-row.done.p2,.day-row.done.p3,.day-row.done.p4{border-left-color:var(--green);}
+
+.day-check{
+  display:flex;align-items:center;justify-content:center;
+  padding:.8rem;
+  font-size:1.2rem;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+  user-select:none;
+}
+.day-num{
+  display:flex;align-items:center;justify-content:center;
+  padding:.8rem;
+  font-family:'Orbitron',monospace;font-size:.85rem;font-weight:700;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+.day-phase-tag{
+  display:flex;align-items:center;justify-content:center;
+  padding:.8rem .5rem;
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+.day-content{
+  padding:.8rem 1rem;
+  min-width:0;
+}
+.day-topic{font-weight:700;font-size:.95rem;color:#fff;margin-bottom:.15rem;}
+.day-activity{font-size:.82rem;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.day-expand{
+  display:flex;align-items:center;
+  padding:.8rem 1rem;
+  font-size:.75rem;color:var(--text3);
+  flex-shrink:0;
+  gap:.3rem;
+}
+
+/* ─── EXPANDED DAY ─── */
+.day-details{
+  display:none;
+  background:var(--bg3);
+  border-top:1px solid var(--border);
+  padding:1.2rem 1.5rem;
+  grid-column:1/-1;
+}
+.day-row.expanded .day-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.detail-block{padding:.8rem;background:var(--panel);border:1px solid var(--border);}
+.detail-block .d-label{
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  color:var(--text3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.4rem;
+}
+.detail-block .d-val{font-size:.88rem;color:var(--text);line-height:1.5;}
+.detail-block a{color:var(--cyan);text-decoration:none;}
+.detail-block a:hover{text-decoration:underline;}
+.detail-block.highlight .d-val{color:var(--yellow);}
+.detail-block.github .d-val{color:var(--green);}
+.detail-block.linkedin .d-val{color:#0ea5e9;}
+.detail-block.ai-tool .d-val{color:var(--purple);}
+
+/* ─── PROJECTS ─── */
+#projects{background:var(--bg2);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+.proj-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:1.5rem;position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.proj-card:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(0,0,0,.5);border-color:rgba(0,212,255,.3);}
+.proj-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.proj-card:hover::after{transform:scaleX(1);}
+.proj-num{
+  font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:900;
+  color:rgba(255,255,255,.05);position:absolute;top:.5rem;right:.8rem;
+}
+.proj-phase-tag{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+.proj-card h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:.5rem;}
+.proj-skills{font-size:.82rem;color:var(--text2);margin-bottom:.8rem;line-height:1.5;}
+.proj-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;}
+.tool-chip{
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  padding:.15rem .5rem;
+  background:rgba(0,212,255,.08);
+  border:1px solid rgba(0,212,255,.2);
+  color:var(--cyan);
+}
+.proj-diff{color:var(--yellow);font-size:.9rem;}
+.proj-linkedin{
+  font-family:'Share Tech Mono',monospace;font-size:.68rem;
+  color:var(--green);border:1px solid rgba(0,255,157,.25);
+  padding:.2rem .5rem;display:inline-block;margin-top:.5rem;
+}
+
+/* ─── RESOURCES ─── */
+#resources{background:var(--bg);}
+.res-categories{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem;}
+.res-cat-btn{
+  padding:.35rem .9rem;
+  font-family:'Share Tech Mono',monospace;font-size:.7rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--border);
+  color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.res-cat-btn:hover,.res-cat-btn.active{border-color:var(--purple);color:var(--purple);background:rgba(168,85,247,.08);}
+
+.resources-table{width:100%;border-collapse:collapse;}
+.resources-table th{
+  font-family:'Share Tech Mono',monospace;font-size:.7rem;
+  color:var(--text3);letter-spacing:.15em;text-transform:uppercase;
+  padding:.6rem 1rem;text-align:left;
+  border-bottom:1px solid var(--border);
+}
+.resources-table tr.res-row{
+  border-bottom:1px solid rgba(26,58,82,.5);
+  transition:background .15s;
+}
+.resources-table tr.res-row:hover{background:var(--panel);}
+.resources-table td{padding:.7rem 1rem;font-size:.88rem;}
+.res-name{font-weight:700;color:#fff;}
+.res-link{color:var(--cyan);text-decoration:none;font-family:'Share Tech Mono',monospace;font-size:.8rem;}
+.res-link:hover{text-decoration:underline;}
+.res-type{color:var(--text2);font-size:.82rem;}
+.res-cost{font-family:'Share Tech Mono',monospace;font-size:.75rem;}
+.free{color:var(--green);}
+.free-tier{color:var(--yellow);}
+.res-stars{color:var(--yellow);}
+.res-phase{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--text3);}
+.res-cat-label{
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.15rem .5rem;background:rgba(168,85,247,.12);color:var(--purple);
+}
+
+/* ─── LINKEDIN ─── */
+#linkedin{background:var(--bg2);}
+.li-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;}
+.li-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:1.5rem;transition:all .3s;
+  position:relative;
+}
+.li-card:hover{border-color:rgba(14,165,233,.4);box-shadow:0 8px 30px rgba(14,165,233,.1);}
+.li-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem;}
+.li-day-badge{
+  font-family:'Orbitron',monospace;font-size:.75rem;
+  background:rgba(14,165,233,.15);color:#0ea5e9;
+  padding:.25rem .6rem;
+}
+.li-type{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--yellow);letter-spacing:.1em;text-transform:uppercase;}
+.li-hook{font-weight:700;font-size:1rem;color:#fff;margin-bottom:.6rem;}
+.li-preview{
+  font-size:.82rem;color:var(--text2);line-height:1.5;
+  max-height:72px;overflow:hidden;position:relative;
+  transition:max-height .4s;
+}
+.li-preview.expanded{max-height:800px;}
+.li-preview::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:24px;
+  background:linear-gradient(transparent,var(--panel));
+  transition:opacity .3s;
+}
+.li-preview.expanded::after{opacity:0;}
+.li-actions{margin-top:.8rem;display:flex;gap:.6rem;align-items:center;}
+.li-expand-btn{
+  font-family:'Share Tech Mono',monospace;font-size:.7rem;
+  color:var(--cyan);background:transparent;border:1px solid rgba(0,212,255,.3);
+  padding:.25rem .7rem;cursor:pointer;transition:all .2s;
+}
+.li-expand-btn:hover{background:rgba(0,212,255,.1);}
+.li-copy-btn{
+  font-family:'Share Tech Mono',monospace;font-size:.7rem;
+  color:var(--green);background:transparent;border:1px solid rgba(0,255,157,.3);
+  padding:.25rem .7rem;cursor:pointer;transition:all .2s;
+}
+.li-copy-btn:hover{background:rgba(0,255,157,.1);}
+.li-posted{
+  margin-left:auto;
+  font-size:1.2rem;cursor:pointer;
+  user-select:none;
+  transition:transform .2s;
+}
+.li-posted:hover{transform:scale(1.2);}
+
+/* ─── AI TOOLS ─── */
+#ai-tools{background:var(--bg);}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.ai-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:1.5rem;transition:all .3s;
+  border-top:2px solid var(--purple);
+}
+.ai-card:hover{box-shadow:0 8px 30px rgba(168,85,247,.15);}
+.ai-icon{font-size:2rem;margin-bottom:.8rem;}
+.ai-card h3{font-family:'Orbitron',monospace;font-size:.95rem;color:#fff;margin-bottom:.4rem;}
+.ai-use{font-size:.88rem;color:var(--text2);margin-bottom:.8rem;line-height:1.5;}
+.ai-cost{
+  font-family:'Share Tech Mono',monospace;font-size:.72rem;
+  padding:.2rem .5rem;display:inline-block;
+}
+.ai-cost.free{background:rgba(0,255,157,.1);color:var(--green);border:1px solid rgba(0,255,157,.2);}
+.ai-cost.free-tier{background:rgba(255,214,10,.1);color:var(--yellow);border:1px solid rgba(255,214,10,.2);}
+.ai-card a{display:block;margin-top:.8rem;font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--purple);text-decoration:none;}
+.ai-card a:hover{text-decoration:underline;}
+
+/* ─── GITHUB ─── */
+#github{background:var(--bg2);}
+.gh-content{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+@media(max-width:768px){.gh-content{grid-template-columns:1fr;}}
+.code-block{
+  background:var(--bg3);border:1px solid var(--border);
+  padding:1.2rem;font-family:'Share Tech Mono',monospace;font-size:.78rem;
+  color:var(--green);line-height:1.8;overflow-x:auto;
+}
+.code-block .comment{color:var(--text3);}
+.code-block .accent{color:var(--cyan);}
+.code-block .yellow{color:var(--yellow);}
+.commit-list{display:flex;flex-direction:column;gap:.6rem;}
+.commit-item{
+  background:var(--panel);border:1px solid var(--border);
+  padding:.8rem 1rem;
+  display:flex;align-items:flex-start;gap:.8rem;
+}
+.commit-type{
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  letter-spacing:.1em;padding:.2rem .4rem;flex-shrink:0;white-space:nowrap;
+}
+.ct-docs{background:rgba(0,212,255,.1);color:var(--cyan);}
+.ct-feat{background:rgba(0,255,157,.1);color:var(--green);}
+.ct-chore{background:rgba(255,214,10,.1);color:var(--yellow);}
+.commit-msg{font-family:'Share Tech Mono',monospace;font-size:.78rem;color:var(--text);line-height:1.5;}
+
+/* ─── CERTS ─── */
+#certs{background:var(--bg);}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;}
+.cert-card{
+  background:var(--panel);border:1px solid var(--border);padding:1.5rem;
+  text-align:center;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.cert-card:hover{border-color:rgba(255,214,10,.4);transform:translateY(-3px);}
+.cert-icon{font-size:2.5rem;margin-bottom:.8rem;}
+.cert-card h3{font-family:'Orbitron',monospace;font-size:.9rem;color:#fff;margin-bottom:.4rem;}
+.cert-card p{font-size:.85rem;color:var(--text2);line-height:1.5;}
+.cert-tag{
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-top:.8rem;display:inline-block;
+  padding:.2rem .6rem;
+}
+.cert-tag.entry{background:rgba(0,255,157,.1);color:var(--green);border:1px solid rgba(0,255,157,.2);}
+.cert-tag.mid{background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.2);}
+.cert-tag.adv{background:rgba(168,85,247,.1);color:var(--purple);border:1px solid rgba(168,85,247,.2);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  padding:2rem 1.5rem;text-align:center;
+  font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--text3);
+  letter-spacing:.1em;
+}
+
+/* ─── FLOATING NAV ─── */
+#floatnav{
+  position:fixed;top:50%;right:1.2rem;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.4rem;z-index:100;
+}
+.fn-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--border);cursor:pointer;
+  transition:all .2s;
+  position:relative;
+}
+.fn-dot:hover,.fn-dot.active{background:var(--cyan);box-shadow:var(--glow-c);}
+.fn-dot::after{
+  content:attr(data-label);
+  position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);
+  background:var(--panel);border:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--cyan);
+  padding:.2rem .5rem;white-space:nowrap;letter-spacing:.1em;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.fn-dot:hover::after{opacity:1;}
+
+/* ─── TOAST ─── */
+#toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--green);color:#000;
+  font-family:'Share Tech Mono',monospace;font-size:.8rem;letter-spacing:.1em;
+  padding:.6rem 1.5rem;z-index:9998;transition:transform .3s;
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ─── MOBILE ─── */
+@media(max-width:700px){
+  .day-row{grid-template-columns:40px 44px 80px 1fr auto;}
+  .day-phase-tag{display:none;}
+  #floatnav{display:none;}
+  .gh-content{grid-template-columns:1fr;}
+  .resources-table th:nth-child(4),.resources-table td:nth-child(4),
+  .resources-table th:nth-child(5),.resources-table td:nth-child(5),
+  .resources-table th:nth-child(6),.resources-table td:nth-child(6){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING NAV -->
+<nav id="floatnav">
+  <div class="fn-dot active" data-label="HOME" data-target="hero"></div>
+  <div class="fn-dot" data-label="PHASES" data-target="phases"></div>
+  <div class="fn-dot" data-label="DAILY TRACKER" data-target="tracker"></div>
+  <div class="fn-dot" data-label="PROJECTS" data-target="projects"></div>
+  <div class="fn-dot" data-label="RESOURCES" data-target="resources"></div>
+  <div class="fn-dot" data-label="LINKEDIN" data-target="linkedin"></div>
+  <div class="fn-dot" data-label="AI TOOLS" data-target="ai-tools"></div>
+  <div class="fn-dot" data-label="GITHUB" data-target="github"></div>
+  <div class="fn-dot" data-label="CERTIFICATIONS" data-target="certs"></div>
+</nav>
+
+<!-- TOAST -->
+<div id="toast">✓ Copied to clipboard!</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-badge">// Mission Brief: Active</div>
+  <h1 class="hero-title">
+    <span class="c">SOC</span> Analyst<br>
+    <span class="g">Roadmap</span>
+  </h1>
+  <p class="hero-sub">Zero → Hero in 4 Months · 1 Hour/Day · Incident Response Ready</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><strong>112</strong>Days</div>
+    <div class="stat-pill"><strong>1hr</strong>Daily</div>
+    <div class="stat-pill"><strong>4</strong>Phases</div>
+    <div class="stat-pill"><strong>14+</strong>Projects</div>
+    <div class="stat-pill"><strong>5+</strong>AI Tools</div>
+    <div class="stat-pill"><strong>100%</strong>Free Resources</div>
+  </div>
+  <div class="hero-nav">
+    <a href="#tracker" class="nav-btn primary">Start Tracking →</a>
+    <a href="#phases" class="nav-btn secondary">View Roadmap</a>
+  </div>
+</section>
+
+<!-- ═══════════ PHASES ═══════════ -->
+<section id="phases">
+  <div class="container">
+    <div class="section-label">// Overview</div>
+    <h2 class="section-title">The 4 <span>Phases</span></h2>
+    <div class="phases-grid reveal">
+      <div class="phase-card p1" onclick="filterPhase('1')">
+        <div class="phase-num">01</div>
+        <div class="phase-tag">Phase 1</div>
+        <h3>Networking &amp; OS Foundations</h3>
+        <p>OSI model, TCP/IP, Linux, Windows, Wireshark, Nmap, home lab setup. Build the bedrock every SOC analyst needs.</p>
+        <div class="phase-meta">
+          <span class="meta-chip">Weeks 1–4</span>
+          <span class="meta-chip">Days 1–28</span>
+          <span class="meta-chip">3 Projects</span>
+        </div>
+      </div>
+      <div class="phase-card p2" onclick="filterPhase('2')">
+        <div class="phase-num">02</div>
+        <div class="phase-tag">Phase 2</div>
+        <h3>Security Tools &amp; SIEM</h3>
+        <p>Splunk, ELK Stack, MITRE ATT&amp;CK, threat intelligence, OSINT, YARA rules, and IR fundamentals.</p>
+        <div class="phase-meta">
+          <span class="meta-chip">Weeks 5–8</span>
+          <span class="meta-chip">Days 29–56</span>
+          <span class="meta-chip">4 Projects</span>
+        </div>
+      </div>
+      <div class="phase-card p3" onclick="filterPhase('3')">
+        <div class="phase-num">03</div>
+        <div class="phase-tag">Phase 3</div>
+        <h3>SOC Analyst Core</h3>
+        <p>SOC operations, detection engineering, malware analysis, threat hunting, CTF writeups, and resume building.</p>
+        <div class="phase-meta">
+          <span class="meta-chip">Weeks 9–12</span>
+          <span class="meta-chip">Days 57–84</span>
+          <span class="meta-chip">5 Projects</span>
+        </div>
+      </div>
+      <div class="phase-card p4" onclick="filterPhase('4')">
+        <div class="phase-num">04</div>
+        <div class="phase-tag">Phase 4</div>
+        <h3>Incident Response &amp; Capstone</h3>
+        <p>Full IR simulations, advanced threat hunting, detection-as-code, and a complete SOC capstone project.</p>
+        <div class="phase-meta">
+          <span class="meta-chip">Weeks 13–16</span>
+          <span class="meta-chip">Days 85–112</span>
+          <span class="meta-chip">4 Projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DAILY TRACKER ═══════════ -->
+<section id="tracker">
+  <div class="container">
+    <div class="section-label">// Day by Day</div>
+    <h2 class="section-title">Daily <span>Tracker</span></h2>
+
+    <div class="progress-bar-wrap reveal">
+      <span class="prog-label">PROGRESS</span>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <span class="prog-pct" id="progPct">0%</span>
+      <span class="prog-label" id="progCount">0 / 112 days</span>
+    </div>
+
+    <div class="tracker-controls reveal">
+      <button class="filter-btn active" onclick="filterPhase('all')">All</button>
+      <button class="filter-btn" onclick="filterPhase('1')">Phase 1</button>
+      <button class="filter-btn" onclick="filterPhase('2')">Phase 2</button>
+      <button class="filter-btn" onclick="filterPhase('3')">Phase 3</button>
+      <button class="filter-btn" onclick="filterPhase('4')">Phase 4</button>
+      <button class="filter-btn" onclick="filterPhase('done')" id="doneBtn">✓ Done</button>
+      <input class="search-box" type="text" placeholder="Search topics, tools, resources..." oninput="searchDays(this.value)">
+    </div>
+
+    <div class="days-grid" id="daysGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">// Portfolio Builder</div>
+    <h2 class="section-title">14+ <span>Projects</span></h2>
+    <div class="projects-grid reveal" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ RESOURCES ═══════════ -->
+<section id="resources">
+  <div class="container">
+    <div class="section-label">// 100% Free</div>
+    <h2 class="section-title">Resource <span>Library</span></h2>
+    <div class="res-categories reveal">
+      <button class="res-cat-btn active" onclick="filterRes('all')">All</button>
+      <button class="res-cat-btn" onclick="filterRes('Networking')">Networking</button>
+      <button class="res-cat-btn" onclick="filterRes('Linux')">Linux</button>
+      <button class="res-cat-btn" onclick="filterRes('Windows')">Windows</button>
+      <button class="res-cat-btn" onclick="filterRes('SIEM')">SIEM</button>
+      <button class="res-cat-btn" onclick="filterRes('Threat Intel')">Threat Intel</button>
+      <button class="res-cat-btn" onclick="filterRes('IR & Forensics')">IR &amp; Forensics</button>
+      <button class="res-cat-btn" onclick="filterRes('CTF Platforms')">CTF Platforms</button>
+      <button class="res-cat-btn" onclick="filterRes('Detection')">Detection</button>
+      <button class="res-cat-btn" onclick="filterRes('AI Tools')">AI Tools</button>
+    </div>
+    <div class="reveal" style="overflow-x:auto;">
+      <table class="resources-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Resource</th>
+            <th>Link</th>
+            <th>Type</th>
+            <th>Phase</th>
+            <th>Cost</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody id="resourcesTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LINKEDIN ═══════════ -->
+<section id="linkedin">
+  <div class="container">
+    <div class="section-label">// Build Your Brand</div>
+    <h2 class="section-title">LinkedIn <span>Posts</span></h2>
+    <p style="color:var(--text2);margin-bottom:2rem;font-family:'Share Tech Mono',monospace;font-size:.85rem;">Click expand to see the full post · Click copy to grab it · Mark ✓ when posted</p>
+    <div class="li-grid reveal" id="liGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ AI TOOLS ═══════════ -->
+<section id="ai-tools">
+  <div class="container">
+    <div class="section-label">// Work Smarter</div>
+    <h2 class="section-title">AI <span>Tools</span></h2>
+    <div class="ai-grid reveal" id="aiGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ GITHUB ═══════════ -->
+<section id="github">
+  <div class="container">
+    <div class="section-label">// Daily Commits</div>
+    <h2 class="section-title">GitHub <span>Strategy</span></h2>
+    <div class="gh-content reveal">
+      <div>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--text2);margin-bottom:.8rem;letter-spacing:.1em;">// REPO STRUCTURE</p>
+        <div class="code-block">
+<span class="accent">cybersecurity-journey/</span>
+├── <span class="yellow">README.md</span>          <span class="comment"># your portfolio hub</span>
+├── <span class="accent">phase1-foundations/</span>
+│   ├── networking/
+│   ├── linux/
+│   └── windows/
+├── <span class="accent">phase2-security/</span>
+│   ├── siem/
+│   ├── threat-intel/
+│   └── ir-basics/
+├── <span class="accent">phase3-soc/</span>
+│   ├── detection-rules/
+│   ├── malware-reports/
+│   └── ctf-writeups/
+├── <span class="accent">phase4-incident-response/</span>
+│   ├── ir-simulations/
+│   ├── threat-hunts/
+│   └── <span class="yellow">capstone/</span>
+├── tools-and-scripts/
+└── playbooks/
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--text2);margin-bottom:.8rem;letter-spacing:.1em;">// COMMIT MESSAGE TEMPLATES</p>
+        <div class="commit-list" id="commitList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CERTS ═══════════ -->
+<section id="certs">
+  <div class="container">
+    <div class="section-label">// Next Steps</div>
+    <h2 class="section-title">Certification <span>Path</span></h2>
+    <div class="cert-grid reveal" id="certGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <p>🛡️ SOC ANALYST ROADMAP &nbsp;|&nbsp; 112 DAYS &nbsp;|&nbsp; BUILT FOR FOCUSED LEARNERS &nbsp;|&nbsp; ALL RESOURCES FREE</p>
+  <p style="margin-top:.5rem;color:var(--text3);">Progress is saved automatically in your browser. Keep going — you've got this.</p>
+</footer>
+
+<!-- ═══════════════════════ DATA + LOGIC ═══════════════════════ -->
+<script>
+// ─── DATA ─────────────────────────────────────────────────────
+const DAYS = [
+{d:1,p:1,w:1,topic:"Networking",sub:"OSI Model",activity:"Read OSI 7 layers + draw diagram. Map each layer to a real protocol.",resource:"Professor Messer Network+",resUrl:"https://www.professormesser.com/network-plus/n10-008/n10-008-video/n10-008-training-course/",github:"Create repo: cybersecurity-journey. Add README.md with your 4-month goal",linkedin:"'Day 1 of my SOC journey! Starting with networking fundamentals. #CyberSecurity #SOC'",ai:"Ask Claude: 'Explain OSI model with real hacking examples for each layer'",project:""},
+{d:2,p:1,w:1,topic:"Networking",sub:"TCP/IP + Protocols",activity:"Study TCP vs UDP, IP addressing, 3-way handshake in detail",resource:"NetworkChuck YouTube: TCP/IP",resUrl:"https://www.youtube.com/@NetworkChuck",github:"Add notes/day2-tcpip.md with handshake diagram you drew",linkedin:"",ai:"Use ChatGPT to quiz yourself: 'Give me 10 TCP/IP questions SOC analysts must know'",project:""},
+{d:3,p:1,w:1,topic:"Networking",sub:"Wireshark Lab 1",activity:"Install Wireshark, capture 10 min of home traffic, identify protocols",resource:"Wireshark Docs",resUrl:"https://www.wireshark.org/docs/",github:"Push wireshark-capture-notes.md + annotated screenshot",linkedin:"'Captured my first network packets with Wireshark! Here's what I found... #Networking'",ai:"Ask Perplexity AI: 'Top 20 Wireshark display filters for SOC analysts'",project:""},
+{d:4,p:1,w:1,topic:"Networking",sub:"DNS & HTTP",activity:"Analyze DNS queries in Wireshark, filter HTTP traffic, find GET requests",resource:"TryHackMe: Pre-Security Path",resUrl:"https://tryhackme.com/path/outline/presecurity",github:"Add dns-http-analysis.md with your findings and screenshots",linkedin:"",ai:"Ask Claude: 'Explain how DNS poisoning attacks work step by step'",project:""},
+{d:5,p:1,w:1,topic:"Networking",sub:"Ports & Services",activity:"Map critical ports 20-8443, run nmap on your home lab, document everything",resource:"Nmap Official Docs",resUrl:"https://nmap.org/docs.html",github:"Add port-services-cheatsheet.md — your first reference doc",linkedin:"'Built my first ports & services cheatsheet! Link in comments. #NetworkSecurity'",ai:"Ask GitHub Copilot to write a Python ports-reference script",project:"Ports Cheatsheet"},
+{d:6,p:1,w:1,topic:"Networking",sub:"Subnetting",activity:"Practice subnetting /24 /16 /8, calculate network ranges by hand",resource:"SubnettingPractice.com",resUrl:"https://subnettingpractice.com/",github:"Add subnetting-notes.md with worked examples",linkedin:"",ai:"Use Claude to generate 20 subnetting practice problems with answers",project:""},
+{d:7,p:1,w:1,topic:"Networking",sub:"Week 1 Review",activity:"Retake weak areas, complete TryHackMe Networking Fundamentals room",resource:"TryHackMe: Networking Fundamentals",resUrl:"https://tryhackme.com/module/networking-fundamentals",github:"Commit week1-summary.md with key learnings and gaps identified",linkedin:"'Week 1 complete! OSI, TCP/IP, DNS, Wireshark basics. Building fast! #CyberSecJourney'",ai:"Ask Claude to generate a week-1 quiz with 15 questions",project:""},
+{d:8,p:1,w:2,topic:"Linux",sub:"Linux Basics",activity:"Install Kali Linux VM, master ls cd pwd mkdir rm cp mv find",resource:"OverTheWire: Bandit",resUrl:"https://overthewire.org/wargames/bandit/",github:"Add linux-commands-cheatsheet.md — 50 essential commands",linkedin:"",ai:"Ask Claude: 'Top 30 Linux commands every SOC analyst must master'",project:""},
+{d:9,p:1,w:2,topic:"Linux",sub:"File Permissions",activity:"chmod, chown, reading rwx permissions, octal notation deep dive",resource:"Linux Journey",resUrl:"https://linuxjourney.com/",github:"Add file-permissions-lab.md with examples and gotchas",linkedin:"'Linux permissions clicked today! chmod 755 finally makes sense. #Linux #CyberSec'",ai:"Use ChatGPT: 'Explain Linux file permissions octal notation with security examples'",project:""},
+{d:10,p:1,w:2,topic:"Linux",sub:"Process Management",activity:"ps aux, top, htop, kill, netstat -tulpn, ss, lsof commands",resource:"TryHackMe: Linux Fundamentals",resUrl:"https://tryhackme.com/module/linux-fundamentals",github:"Add process-monitoring.sh — bash script to log running processes",linkedin:"",ai:"GitHub Copilot: write a process monitoring script that alerts on new processes",project:""},
+{d:11,p:1,w:2,topic:"Linux",sub:"Log Files",activity:"/var/log analysis, grep -r, awk, sed — find patterns in auth.log",resource:"TryHackMe: Linux Fundamentals Pt 3",resUrl:"https://tryhackme.com/room/linuxfundamentalspart3",github:"Add log-analysis-commands.md with real examples",linkedin:"'Log files are where the truth lives. Practicing grep/awk/sed today. #DFIR #SOC'",ai:"Ask Perplexity: 'Common Linux log locations and what SOC analysts look for in each'",project:""},
+{d:12,p:1,w:2,topic:"Linux",sub:"Bash Scripting 1",activity:"Write system-info.sh: hostname, uptime, users, IPs, listening ports",resource:"Bash Scripting Tutorial",resUrl:"https://www.youtube.com/results?search_query=bash+scripting+tutorial+cybersecurity",github:"Push system-info.sh to tools-and-scripts/",linkedin:"'Wrote my first Bash script! It collects system info automatically. #Bash #Scripting'",ai:"GitHub Copilot: improve the script with error handling and color output",project:"Bash System Monitor"},
+{d:13,p:1,w:2,topic:"Linux",sub:"Networking in Linux",activity:"ifconfig, ip a, ping, traceroute, dig, netcat basics",resource:"NetworkChuck Linux Tutorial",resUrl:"https://www.youtube.com/@NetworkChuck",github:"Add linux-networking.md with commands and use cases",linkedin:"",ai:"Ask Claude: 'How do attackers use netcat in real intrusions?'",project:""},
+{d:14,p:1,w:2,topic:"Linux",sub:"Week 2 Review",activity:"Complete OverTheWire Bandit levels 0–10",resource:"OverTheWire: Bandit",resUrl:"https://overthewire.org/wargames/bandit/",github:"Commit bandit-walkthrough.md (methodology only, no full spoilers)",linkedin:"'Week 2 done! Linux mastered. Solved Bandit levels 0-10. Getting faster. #OverTheWire'",ai:"Ask Claude to explain any Bandit puzzles you're stuck on",project:""},
+{d:15,p:1,w:3,topic:"Windows",sub:"Windows Fundamentals",activity:"Event Viewer, Services, Registry basics, Task Manager deep dive",resource:"TryHackMe: Windows Fundamentals",resUrl:"https://tryhackme.com/module/windows-fundamentals",github:"Add windows-basics.md covering event logs, registry hives, services",linkedin:"",ai:"Ask Claude: 'Windows Event IDs every SOC analyst must know and why'",project:""},
+{d:16,p:1,w:3,topic:"Windows",sub:"Windows Event Logs",activity:"Event IDs 4624,4625,4688,4663,4697,4720,4732 — simulate and capture each",resource:"TryHackMe: Windows Fundamentals 2",resUrl:"https://tryhackme.com/module/windows-fundamentals",github:"Add event-id-cheatsheet.md — your essential Windows IR reference",linkedin:"'Windows Event IDs are the SOC analyst's best friend. Published my cheatsheet! #WindowsSecurity'",ai:"Ask Perplexity: 'Top Windows Event IDs for detecting APT activity'",project:"Windows Event ID Cheatsheet"},
+{d:17,p:1,w:3,topic:"Windows",sub:"PowerShell Basics",activity:"Get-Process, Get-EventLog, Get-NetTCPConnection, scripts for SOC",resource:"Microsoft Learn PowerShell",resUrl:"https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction",github:"Add powershell-soc-commands.md with 20 essential queries",linkedin:"",ai:"GitHub Copilot: write a PowerShell script that queries failed login events",project:""},
+{d:18,p:1,w:3,topic:"Windows",sub:"Active Directory",activity:"AD concepts: users, groups, OUs, GPOs, Kerberos basics",resource:"TryHackMe: Active Directory Basics",resUrl:"https://tryhackme.com/room/activedirectorybasics",github:"Add ad-concepts-notes.md with attack surface mapping",linkedin:"'AD is the backbone of enterprise security. Starting to understand AD attacks. #ActiveDirectory'",ai:"Ask Claude: 'Common AD attacks SOC analysts should detect and how'",project:""},
+{d:19,p:1,w:3,topic:"Windows",sub:"Sysinternals",activity:"Process Explorer, Autoruns, TCPView, ProcMon — analyse a running system",resource:"Microsoft Sysinternals",resUrl:"https://learn.microsoft.com/en-us/sysinternals/",github:"Add sysinternals-lab.md with screenshots and findings",linkedin:"",ai:"Ask Claude to explain each Sysinternals tool and its attack-detection use case",project:""},
+{d:20,p:1,w:3,topic:"Windows",sub:"Vulnerability Scanning",activity:"Scan home lab with Nessus Essentials (free), document findings",resource:"Nessus Essentials",resUrl:"https://www.tenable.com/products/nessus/nessus-essentials",github:"Add vulnerability-scan-report.md with CVSS scores",linkedin:"'Ran my first vulnerability scan! Found issues in my home lab. Here's what I learned. #VulnScanning'",ai:"Ask Perplexity: 'How to interpret CVSS scores in a SOC context'",project:""},
+{d:21,p:1,w:3,topic:"Windows",sub:"Week 3 Review",activity:"Build a Windows vs Linux comparison doc for SOC context",resource:"TryHackMe: Pre-Security Complete",resUrl:"https://tryhackme.com/path/outline/presecurity",github:"Commit week3-summary.md + os-comparison.md",linkedin:"'Week 3 complete! Windows event logs, AD basics, PowerShell. Getting faster! #SOC'",ai:"Use Claude to generate a Windows vs Linux SOC comparison table",project:""},
+{d:22,p:1,w:4,topic:"Network Security",sub:"Firewalls & IDS",activity:"pfSense or Windows Firewall rules, stateful vs stateless deep dive",resource:"TryHackMe: Network Security",resUrl:"https://tryhackme.com/module/network-security",github:"Add firewall-concepts.md + rules examples",linkedin:"",ai:"Ask Claude: 'Explain stateful vs stateless firewalls with attack scenarios'",project:""},
+{d:23,p:1,w:4,topic:"Network Security",sub:"Snort IDS",activity:"Install Snort, write 5 detection rules, test against crafted traffic",resource:"Snort.org Docs",resUrl:"https://www.snort.org/documents",github:"Add snort-rules.conf + snort-setup-notes.md",linkedin:"'Set up Snort IDS today! Writing detection rules is like writing logic to catch attackers. #IDS #SOC'",ai:"Ask Claude to help write a Snort rule detecting nmap SYN scans",project:""},
+{d:24,p:1,w:4,topic:"Network Security",sub:"TLS & Encryption",activity:"TLS handshake in Wireshark, PKI basics, VPN protocols comparison",resource:"Professor Messer Security+",resUrl:"https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",github:"Add encryption-notes.md with TLS handshake diagram",linkedin:"",ai:"Ask Perplexity: 'TLS 1.3 vs 1.2 differences and why it matters for SOC'",project:""},
+{d:25,p:1,w:4,topic:"Network Security",sub:"Packet Analysis Lab",activity:"Download a CTF pcap, find the malicious traffic, document IOCs",resource:"Malware Traffic Analysis",resUrl:"https://malware-traffic-analysis.net/",github:"Add pcap-analysis-lab-1.md with full methodology and IOCs found",linkedin:"'Analyzed a malicious pcap file today! Found C2 beaconing traffic. #NetworkForensics #SOC'",ai:"Use Claude to explain suspicious traffic patterns you found",project:"Network Traffic Analysis"},
+{d:26,p:1,w:4,topic:"Network Security",sub:"SIEM Intro",activity:"What is SIEM: architecture, log sources, correlation engine, use cases",resource:"TryHackMe: SOC Level 1",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Add siem-architecture-notes.md",linkedin:"",ai:"Ask Claude: 'Explain SIEM architecture and how logs flow from endpoint to alert'",project:""},
+{d:27,p:1,w:4,topic:"Network Security",sub:"Home Lab Setup",activity:"Full home lab: Kali + Windows VM + pfSense + Splunk forwarder installed",resource:"VirtualBox (Free)",resUrl:"https://www.virtualbox.org/wiki/Downloads",github:"Add homelab-setup.md with network diagram and config notes",linkedin:"'My home lab is UP! Kali + Windows + pfSense + Splunk. This is where real learning happens! #HomeLab'",ai:"Use Claude to help troubleshoot VM networking issues",project:"Home Lab Setup"},
+{d:28,p:1,w:4,topic:"Phase 1",sub:"PHASE 1 COMPLETE",activity:"Full review of all Phase 1 topics, update GitHub README with Phase 1 badge",resource:"All Phase 1 Resources",resUrl:"https://tryhackme.com/path/outline/presecurity",github:"Commit phase1-complete.md with full accomplishments list + update main README",linkedin:"'🎉 PHASE 1 COMPLETE! 28 days, networking & OS mastered. Home lab built. Full thread:'",ai:"Use Claude to generate a Phase 1 accomplishment summary",project:""},
+// Phase 2
+{d:29,p:2,w:5,topic:"Security Fundamentals",sub:"MITRE ATT&CK",activity:"Study all 14 ATT&CK tactics, map 3 real APT groups to their TTPs",resource:"MITRE ATT&CK Framework",resUrl:"https://attack.mitre.org/",github:"Add mitre-attack-notes.md with APT mapping table",linkedin:"'Started Phase 2! MITRE ATT&CK is the playbook attackers follow. #MITREATTACK #ThreatIntel'",ai:"Ask Claude: 'Walk me through a real APT attack using the ATT&CK framework step by step'",project:""},
+{d:30,p:2,w:5,topic:"Security Fundamentals",sub:"Cyber Kill Chain",activity:"Map Kill Chain to a real ransomware attack — trace each stage",resource:"Lockheed Martin Kill Chain PDF",resUrl:"https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/LM-White-Paper-Intel-Driven-Defense.pdf",github:"Add kill-chain-analysis.md with real-world ransomware mapping",linkedin:"",ai:"Use Perplexity to find real attack case studies for each Kill Chain stage",project:""},
+{d:31,p:2,w:5,topic:"Security Fundamentals",sub:"OWASP Top 10",activity:"Study all 10 vulns, test SQLi and XSS in DVWA (local), document findings",resource:"TryHackMe: OWASP Top 10",resUrl:"https://tryhackme.com/room/owasptop10",github:"Add owasp-top10-notes.md with examples and detection methods",linkedin:"'OWASP Top 10 deep dive. SQL injection is deceptively simple yet devastating. #OWASP #AppSec'",ai:"Ask Claude to demo a SQL injection attack and how to detect it in SIEM logs",project:""},
+{d:32,p:2,w:5,topic:"Security Fundamentals",sub:"Metasploit Basics",activity:"Use Metasploit against your own Windows VM — exploit MS17-010",resource:"TryHackMe: Metasploit",resUrl:"https://tryhackme.com/module/metasploit",github:"Add metasploit-basics.md with ethical use notes and findings",linkedin:"",ai:"GitHub Copilot: write a Metasploit resource script for lab automation",project:""},
+{d:33,p:2,w:5,topic:"Security Fundamentals",sub:"Password Attacks",activity:"Hashcat + John the Ripper on lab-generated MD5/SHA1 hashes",resource:"TryHackMe: John the Ripper",resUrl:"https://tryhackme.com/room/johntheripper0",github:"Add password-cracking-lab.md with hash types and crack times",linkedin:"'Password cracking lab — cracked MD5 in seconds. This is why password complexity REALLY matters! #PasswordSecurity'",ai:"Ask Claude: 'Explain bcrypt vs MD5 vs SHA256 for password storage and why it matters'",project:"Password Cracking Lab"},
+{d:34,p:2,w:5,topic:"Security Fundamentals",sub:"Phishing Analysis",activity:"Analyze 5 phishing email samples: headers, links, attachments, IOCs",resource:"PhishTank",resUrl:"https://phishtank.org/",github:"Add phishing-analysis-report.md with IOC table",linkedin:"",ai:"Use Claude: 'Walk me through analyzing phishing email headers step by step'",project:""},
+{d:35,p:2,w:5,topic:"Security Fundamentals",sub:"Week 5 Review",activity:"Write a 500-word blog post draft about ATT&CK + Kill Chain",resource:"TryHackMe: Pre-Security",resUrl:"https://tryhackme.com/path/outline/presecurity",github:"Commit week5-summary.md + blog-draft.md",linkedin:"'Week 5 done! ATT&CK, Kill Chain, OWASP, Metasploit basics. Starting to think like an attacker. #RedTeam'",ai:"Use Claude to review and improve your blog post draft",project:""},
+{d:36,p:2,w:6,topic:"SIEM",sub:"Splunk Fundamentals",activity:"Splunk Free: basic SPL queries, index, sourcetype, search pipeline",resource:"Splunk Free Training",resUrl:"https://education.splunk.com/catalog?category=free-courses",github:"Add splunk-spl-cheatsheet.md with 30 essential queries",linkedin:"'Started Splunk today! SPL is like SQL for security logs. Already finding suspicious events! #Splunk #SIEM'",ai:"Ask Claude: 'Translate my SQL knowledge to Splunk SPL with side-by-side examples'",project:""},
+{d:37,p:2,w:6,topic:"SIEM",sub:"Splunk Lab 1",activity:"Ingest Windows event logs into Splunk, build failed-login query",resource:"Splunk BOTS Dataset",resUrl:"https://bots.splunk.com/",github:"Add splunk-windows-lab.md with query results and findings",linkedin:"",ai:"GitHub Copilot: write SPL query for detecting brute force login attempts",project:""},
+{d:38,p:2,w:6,topic:"SIEM",sub:"ELK Stack",activity:"Deploy ELK with Docker, ingest sample security logs, open Kibana",resource:"Elastic SIEM",resUrl:"https://www.elastic.co/security",github:"Add elk-setup.md with docker-compose.yml",linkedin:"'ELK Stack running in my home lab! Kibana dashboards showing live security events. #ELK #Elasticsearch'",ai:"Ask Perplexity: 'Splunk vs ELK for SOC — pros and cons in 2024'",project:""},
+{d:39,p:2,w:6,topic:"SIEM",sub:"Alert Rules",activity:"Create 5 detection rules in Splunk: brute force, new admin, suspicious process",resource:"TryHackMe: Investigating with ELK",resUrl:"https://tryhackme.com/room/investigatingwithelk101",github:"Add detection-rules/ folder with 5 rules + descriptions",linkedin:"",ai:"Use Claude: 'Write a Splunk alert rule for detecting pass-the-hash attacks'",project:""},
+{d:40,p:2,w:6,topic:"SIEM",sub:"SOC Dashboard",activity:"Build a full SOC dashboard: logins, network, alerts, top talkers",resource:"Splunk Dashboard Docs",resUrl:"https://docs.splunk.com/Documentation/Splunk/latest/Viz/Aboutthismanual",github:"Add siem-dashboard/ folder with config + screenshots",linkedin:"'Built my first SOC dashboard! Real-time login attempts, network traffic, and alerts. #SOC #Splunk'",ai:"Copilot: generate SPL queries for each dashboard panel",project:"SIEM Dashboard"},
+{d:41,p:2,w:6,topic:"SIEM",sub:"Log Analysis Lab",activity:"Analyze a 10,000-line log file, extract IOCs, write findings report",resource:"Blue Team Labs Online",resUrl:"https://blueteamlabs.online/",github:"Add log-analysis-report-1.md with methodology and IOCs",linkedin:"",ai:"Use Claude to help identify anomalous patterns in log data",project:""},
+{d:42,p:2,w:6,topic:"SIEM",sub:"Week 6 Review",activity:"Complete Splunk BOTS v1 dataset challenge",resource:"Splunk BOTS",resUrl:"https://bots.splunk.com/",github:"Commit bots-v1-findings.md with methodology and answers",linkedin:"'Completed Splunk BOTS challenge! Found the attacker C2 server. Here's my methodology... #ThreatHunting'",ai:"",project:""},
+{d:43,p:2,w:7,topic:"Threat Intel",sub:"IOC Types",activity:"Study IP, domain, hash, URL, email IOCs — set up MISP locally",resource:"AlienVault OTX",resUrl:"https://otx.alienvault.com/",github:"Add ioc-types-reference.md with real examples for each type",linkedin:"'Threat intelligence deep dive: IOCs, TTPs, YARA rules — language of threat hunters. #ThreatIntelligence'",ai:"Ask Claude: 'Explain IOC types with real examples from known malware families'",project:""},
+{d:44,p:2,w:7,topic:"Threat Intel",sub:"Sandboxes & VirusTotal",activity:"Submit 3 suspicious files to Any.run and VirusTotal, compare results",resource:"VirusTotal",resUrl:"https://www.virustotal.com/",github:"Add malware-sandbox-analysis-1.md with VT report summary",linkedin:"",ai:"Use Perplexity to research the malware families you analyzed",project:""},
+{d:45,p:2,w:7,topic:"Threat Intel",sub:"OSINT Techniques",activity:"Use Shodan, OSINT Framework — research a target domain, find your own footprint",resource:"OSINT Framework",resUrl:"https://osintframework.com/",github:"Add osint-methodology.md + shodan-lab.md",linkedin:"'OSINT is powerful. Found my own digital footprint online today. Here's what I discovered... #OSINT'",ai:"Ask Claude: 'Top 10 OSINT techniques SOC analysts use for threat investigation'",project:""},
+{d:46,p:2,w:7,topic:"Threat Intel",sub:"Threat Feeds",activity:"Configure AlienVault OTX feed in Splunk, write Python IOC puller script",resource:"AlienVault OTX",resUrl:"https://otx.alienvault.com/",github:"Add threat-intel-feeds/ folder with Python script and config",linkedin:"",ai:"GitHub Copilot: write Python script to pull IOCs from OTX API",project:"Threat Intel Feed Integration"},
+{d:47,p:2,w:7,topic:"Threat Intel",sub:"YARA Rules",activity:"Write 3 YARA rules for common malware characteristics",resource:"YARA Documentation",resUrl:"https://virustotal.github.io/yara/",github:"Add my-yara-rules/ folder with rules and test files",linkedin:"'Wrote my first YARA rules! Custom malware detection signatures. Offensive + defensive meet. #YARA'",ai:"Ask Claude to help write a YARA rule for ransomware file encryption patterns",project:""},
+{d:48,p:2,w:7,topic:"Threat Intel",sub:"Threat Hunting Intro",activity:"Hypothesis-driven hunting: look for beacon traffic in your SIEM",resource:"TryHackMe: Threat Hunting",resUrl:"https://tryhackme.com/room/introductiontothreatem",github:"Add threat-hunting-methodology.md",linkedin:"",ai:"Use Claude to generate 10 threat hunting hypotheses based on ATT&CK",project:""},
+{d:49,p:2,w:7,topic:"Threat Intel",sub:"Week 7 Review",activity:"Write a complete threat intelligence report on a real malware family",resource:"All Week 7 Resources",resUrl:"https://attack.mitre.org/",github:"Commit threat-intel-report-1.md",linkedin:"'Week 7 done! Threat intel, OSINT, YARA, IOCs. Connecting the dots! #ThreatHunting'",ai:"Use Claude to format and improve your report to professional standard",project:""},
+{d:50,p:2,w:8,topic:"IR Fundamentals",sub:"IR Phases",activity:"NIST 800-61 framework: Prepare, Detect, Contain, Eradicate, Recover, Lessons",resource:"NIST SP 800-61",resUrl:"https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r2.pdf",github:"Add nist-ir-phases-notes.md with real-world examples",linkedin:"'Starting Incident Response fundamentals! NIST 800-61 is the gold standard. #IncidentResponse #NIST'",ai:"Ask Claude: 'Walk me through a real ransomware IR using NIST 800-61'",project:""},
+{d:51,p:2,w:8,topic:"IR Fundamentals",sub:"IR Playbooks",activity:"Write a phishing IR playbook — detection through recovery, step by step",resource:"SANS IR Templates",resUrl:"https://www.sans.org/score/incident-forms/",github:"Add playbooks/phishing-ir-playbook.md",linkedin:"",ai:"Use Claude to review and improve your playbook structure",project:"Phishing IR Playbook"},
+{d:52,p:2,w:8,topic:"IR Fundamentals",sub:"Evidence Collection",activity:"Chain of custody, evidence integrity, disk imaging concepts",resource:"TryHackMe: DFIR Module",resUrl:"https://tryhackme.com/module/digital-forensics-and-incident-response",github:"Add evidence-collection-sop.md",linkedin:"'Chain of custody is critical. One wrong move and evidence is inadmissible. #DFIR #IR'",ai:"Ask Perplexity: 'Legal considerations in digital forensics and evidence handling'",project:""},
+{d:53,p:2,w:8,topic:"IR Fundamentals",sub:"Volatility Forensics",activity:"Analyze a RAM dump with Volatility — find malicious processes",resource:"Volatility Foundation",resUrl:"https://www.volatilityfoundation.org/",github:"Add volatility-memory-lab.md with full analysis and IOCs",linkedin:"",ai:"GitHub Copilot: write a Volatility automation script for common artifacts",project:""},
+{d:54,p:2,w:8,topic:"IR Fundamentals",sub:"Network Forensics",activity:"Full forensic analysis of a malicious pcap — trace attacker actions",resource:"Malware Traffic Analysis",resUrl:"https://malware-traffic-analysis.net/",github:"Add network-forensics-lab.md with timeline and IOCs",linkedin:"'Network forensics: traced attacker from initial access to lateral movement using only pcap! #NetworkForensics'",ai:"Use Claude to help interpret suspicious traffic patterns you found",project:""},
+{d:55,p:2,w:8,topic:"IR Fundamentals",sub:"DFIR Tools",activity:"Autopsy full walkthrough, FTK Imager, Regripper for registry analysis",resource:"Autopsy",resUrl:"https://www.autopsy.com/download/",github:"Add dfir-tools-comparison.md",linkedin:"",ai:"Ask Claude to compare Autopsy vs FTK Imager for different forensic scenarios",project:""},
+{d:56,p:2,w:8,topic:"Phase 2",sub:"PHASE 2 COMPLETE",activity:"Full Phase 2 review, update portfolio README, prep for Phase 3",resource:"All Phase 2 Resources",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Commit phase2-complete.md + update main README with Phase 2 skills",linkedin:"'🎉 PHASE 2 COMPLETE! SIEM, threat intel, IR basics, DFIR tools. Portfolio on GitHub!'",ai:"Use Claude to generate your Phase 2 accomplishments summary",project:""},
+// Phase 3
+{d:57,p:3,w:9,topic:"SOC Operations",sub:"SOC Workflow",activity:"L1/L2/L3 triage, escalation matrix, SLA understanding",resource:"TryHackMe: SOC Level 1",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Add soc-workflow-diagram.md with escalation matrix",linkedin:"'Phase 3 begins! Deep diving into SOC operations. Understanding triage is everything. #SOC #CyberSec'",ai:"Ask Claude: 'Walk me through a realistic SOC alert triage scenario from L1 to escalation'",project:""},
+{d:58,p:3,w:9,topic:"SOC Operations",sub:"Alert Triage",activity:"Triage 10 simulated alerts in LetsDefend, document methodology",resource:"LetsDefend",resUrl:"https://letsdefend.io/",github:"Add alert-triage-notes.md with triage decision tree",linkedin:"",ai:"Use Claude as a mock SOC team lead reviewing your triage decisions",project:""},
+{d:59,p:3,w:9,topic:"SOC Operations",sub:"False Positive Reduction",activity:"Tune 5 SIEM rules, whitelist known-good traffic, measure noise reduction",resource:"Splunk BOTS",resUrl:"https://bots.splunk.com/",github:"Add false-positive-tuning-log.md",linkedin:"'False positives are the bane of SOC life. Tuned SIEM rules today — noise reduced 40%! #SIEM'",ai:"Ask Perplexity: 'Best practices for reducing SIEM false positives in enterprise'",project:""},
+{d:60,p:3,w:9,topic:"SOC Operations",sub:"Ticketing Systems",activity:"ServiceNow free dev instance — create IR tickets, build workflow",resource:"ServiceNow Dev",resUrl:"https://developer.servicenow.com/dev.do",github:"Add ticketing-workflow.md with templates",linkedin:"",ai:"GitHub Copilot: write Python script to auto-create SIEM-to-ticket workflow",project:""},
+{d:61,p:3,w:9,topic:"SOC Operations",sub:"SOC Metrics",activity:"Build MTTD/MTTR tracker, alert volume dashboard, weekly KPI report",resource:"SANS SOC Resources",resUrl:"https://www.sans.org/",github:"Add soc-metrics-tracker.py or .md",linkedin:"'MTTD and MTTR are the KPIs that define SOC effectiveness. Built a metrics tracker! #SOCMetrics'",ai:"Ask Claude to create Excel/Python formulas for SOC KPI tracking",project:"SOC Metrics Tracker"},
+{d:62,p:3,w:9,topic:"SOC Operations",sub:"Threat Hunt 1",activity:"Hunt for lateral movement in Windows logs — PSExec, WMI abuse",resource:"TryHackMe: Threat Hunting",resUrl:"https://tryhackme.com/room/introductiontothreatem",github:"Add threat-hunt-1-lateral-movement.md with hypothesis and findings",linkedin:"",ai:"Use Claude to generate SPL queries for lateral movement detection",project:""},
+{d:63,p:3,w:9,topic:"SOC Operations",sub:"Week 9 Review",activity:"Write a 'Day in the Life of a SOC Analyst' blog post",resource:"All Week 9 Resources",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Commit week9-summary.md + blog-draft-soc-life.md",linkedin:"'Week 9 complete! SOC workflow, triage, metrics. Starting to feel like a real analyst! #SOC'",ai:"Claude: generate a professional SOC analyst day-in-the-life blog post",project:""},
+{d:64,p:3,w:10,topic:"Detection Engineering",sub:"Splunk ES",activity:"Correlation searches, risk scoring, notable events in Splunk ES",resource:"Splunk Free Training",resUrl:"https://education.splunk.com/catalog?category=free-courses",github:"Add splunk-es-notes.md with correlation search examples",linkedin:"'Splunk ES correlation searches are next-level. Risk-based alerting is the future of SOC. #Splunk'",ai:"Ask Claude: 'Explain Splunk risk-based alerting and how to implement it'",project:""},
+{d:65,p:3,w:10,topic:"Detection Engineering",sub:"Sigma Rules",activity:"Study Sigma format, convert 5 existing Sigma rules to SPL",resource:"Sigma Rules GitHub",resUrl:"https://github.com/SigmaHQ/sigma",github:"Add sigma-rule-conversions/ folder with 5 rules",linkedin:"",ai:"GitHub Copilot: convert a Sigma rule to Splunk SPL and KQL simultaneously",project:""},
+{d:66,p:3,w:10,topic:"Detection Engineering",sub:"Custom Detection",activity:"Build full detection pipeline: hypothesis → Sigma → SPL → alert → response",resource:"Sigma Rules GitHub",resUrl:"https://github.com/SigmaHQ/sigma",github:"Add custom-brute-force-detection/ with Sigma + SPL + runbook",linkedin:"'Built an end-to-end detection: hypothesis → Sigma rule → SIEM alert. Full write-up! #DetectionEngineering'",ai:"Ask Claude to review your detection logic and suggest edge cases",project:"Custom Detection Rule"},
+{d:67,p:3,w:10,topic:"Detection Engineering",sub:"EDR Concepts",activity:"LimaCharlie free EDR — install agent, review telemetry, write rule",resource:"LimaCharlie",resUrl:"https://limacharlie.io/",github:"Add edr-notes.md + limacharlie-setup.md",linkedin:"",ai:"Ask Perplexity: 'Compare CrowdStrike vs SentinelOne vs Microsoft Defender for SOC use'",project:""},
+{d:68,p:3,w:10,topic:"Detection Engineering",sub:"UEBA",activity:"User behavior baselining, anomaly detection principles, time-based analytics",resource:"TryHackMe: UEBA",resUrl:"https://tryhackme.com/room/ueba",github:"Add ueba-notes.md with detection examples",linkedin:"'UEBA catches what signatures miss. Behavioral analytics is the next frontier. #UEBA'",ai:"Use Claude: 'Explain how UEBA detects insider threats with real scenarios'",project:""},
+{d:69,p:3,w:10,topic:"Detection Engineering",sub:"Threat Hunt 2",activity:"Hunt for C2 beaconing — look for periodic DNS queries and jitter patterns",resource:"Splunk BOTS",resUrl:"https://bots.splunk.com/",github:"Add threat-hunt-2-dns-c2-beaconing.md",linkedin:"",ai:"GitHub Copilot: write SPL query to detect DNS beaconing by interval analysis",project:""},
+{d:70,p:3,w:10,topic:"Detection Engineering",sub:"Week 10 Review",activity:"Build detection library: 8 Sigma rules across different attack categories",resource:"Sigma Rules GitHub",resUrl:"https://github.com/SigmaHQ/sigma",github:"Commit detection-library/ folder with 8 rules + README",linkedin:"'Week 10 done! Built a detection library with 8 custom Sigma rules. Open source on GitHub! #OpenSource'",ai:"",project:""},
+{d:71,p:3,w:11,topic:"Malware Analysis",sub:"Static Analysis",activity:"PE headers with peview, strings with FLOSS, imports analysis",resource:"FLOSS by Mandiant",resUrl:"https://github.com/mandiant/flare-floss",github:"Add static-analysis-lab.md with full methodology",linkedin:"'Malware analysis week! Reading malware DNA without running it. #MalwareAnalysis #RE'",ai:"Ask Claude: 'Explain PE header fields and what malware changes to evade detection'",project:""},
+{d:72,p:3,w:11,topic:"Malware Analysis",sub:"Dynamic Analysis",activity:"Run unknown malware in Any.run sandbox, document all behaviors",resource:"Any.run Sandbox",resUrl:"https://any.run/",github:"Add dynamic-analysis-lab.md with IOCs, network traffic, registry changes",linkedin:"",ai:"Use Perplexity to research the malware family you analyzed",project:""},
+{d:73,p:3,w:11,topic:"Malware Analysis",sub:"Ransomware Analysis",activity:"Analyze WannaCry in Any.run, trace kill switch, document encryption",resource:"Any.run / TryHackMe",resUrl:"https://any.run/",github:"Add ransomware-wannacry-analysis.md with full technical report",linkedin:"'Analyzed WannaCry ransomware in safe sandbox. Traced every IOC. This is why patching matters! #Ransomware'",ai:"Ask Claude: 'Explain WannaCry encryption mechanism and EternalBlue exploit chain'",project:"Malware Analysis Reports"},
+{d:74,p:3,w:11,topic:"Malware Analysis",sub:"RAT Analysis",activity:"Analyze a Remote Access Trojan — C2 protocol, persistence mechanisms",resource:"Any.run Free Samples",resUrl:"https://any.run/malware-trends/",github:"Add rat-analysis-report.md",linkedin:"",ai:"GitHub Copilot: write IOC extraction script from sandbox JSON reports",project:""},
+{d:75,p:3,w:11,topic:"Malware Analysis",sub:"YARA Advanced",activity:"Write YARA rules directly from your malware analysis samples",resource:"YARA Documentation",resUrl:"https://virustotal.github.io/yara/",github:"Add advanced-yara-rules/ with rules derived from real samples",linkedin:"'Wrote YARA rules from malware samples. From analysis to detection signature in 30 min! #YARA'",ai:"Ask Claude to improve your YARA rule logic and reduce false positives",project:""},
+{d:76,p:3,w:11,topic:"Malware Analysis",sub:"Malware Report",activity:"Write a professional-grade malware analysis report (executive + technical)",resource:"SANS Report Templates",resUrl:"https://www.sans.org/score/incident-forms/",github:"Add professional-malware-report.md",linkedin:"",ai:"Use Claude to format and elevate your report to professional standard",project:""},
+{d:77,p:3,w:11,topic:"Malware Analysis",sub:"Week 11 Review",activity:"Package 3 malware reports into a portfolio folder with README",resource:"All Week 11 Resources",resUrl:"https://any.run/",github:"Commit malware-analysis-portfolio/ with 3 reports + README",linkedin:"'Week 11 done! 3 malware analysis reports on GitHub. #Portfolio #Malware'",ai:"Claude: generate executive summaries for all 3 reports",project:""},
+{d:78,p:3,w:12,topic:"CTF Practice",sub:"TryHackMe SOC Path",activity:"Complete 3 TryHackMe SOC Level 1 rooms with writeups",resource:"TryHackMe: SOC Level 1",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Add ctf-writeups/tryhackme/ with 3 writeups",linkedin:"'CTF week! TryHackMe SOC Level 1 — putting everything together in realistic scenarios. #CTF #TryHackMe'",ai:"Ask Claude for hints on hard CTF challenges you're stuck on",project:""},
+{d:79,p:3,w:12,topic:"CTF Practice",sub:"Blue Team Labs",activity:"Complete 3 BTLO challenges, write detailed methodology for each",resource:"Blue Team Labs Online",resUrl:"https://blueteamlabs.online/",github:"Add ctf-writeups/btlo/ with 3 writeups",linkedin:"",ai:"Use Claude to review your CTF methodology and improve documentation",project:""},
+{d:80,p:3,w:12,topic:"CTF Practice",sub:"LetsDefend",activity:"3 LetsDefend SOC alert investigations — treat as real incidents",resource:"LetsDefend",resUrl:"https://letsdefend.io/",github:"Add ctf-writeups/letsdefend/ with investigation reports",linkedin:"'LetsDefend SOC sim — investigated a real-world phishing incident. Full playbook posted! #LetsDefend'",ai:"Ask Perplexity to research real-world cases similar to your LetsDefend challenges",project:""},
+{d:81,p:3,w:12,topic:"CTF Practice",sub:"HackTheBox",activity:"Complete a beginner HackTheBox machine, write detailed writeup",resource:"HackTheBox",resUrl:"https://www.hackthebox.com/",github:"Add ctf-writeups/htb/ with writeup",linkedin:"",ai:"GitHub Copilot: automate CTF recon with a custom script",project:""},
+{d:82,p:3,w:12,topic:"CTF Practice",sub:"Writeup Portfolio",activity:"Polish 5 of your best writeups to publication quality",resource:"All CTF Platforms",resUrl:"https://tryhackme.com/",github:"Commit ctf-writeups-polished/ folder with 5 high-quality writeups",linkedin:"'Published 5 CTF writeups on GitHub! Clear documentation of methodology. Open to feedback! #CTFWriteup'",ai:"Use Claude to polish and improve writeup quality",project:"CTF Writeup Portfolio"},
+{d:83,p:3,w:12,topic:"Career",sub:"Resume Building",activity:"Build cybersecurity resume: skills section, project links, certifications",resource:"SANS Resume Resources",resUrl:"https://www.sans.org/mlp/free-cybersecurity-resources/",github:"Add resume-skills-section.md (don't put your full resume publicly)",linkedin:"",ai:"Ask Claude to review and improve your resume bullet points",project:""},
+{d:84,p:3,w:12,topic:"Phase 3",sub:"PHASE 3 COMPLETE",activity:"Portfolio review, update main README, prep for Phase 4",resource:"All Phase 3 Resources",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Commit phase3-complete.md + full portfolio README update",linkedin:"'🎉 PHASE 3 COMPLETE! SOC ops, detection engineering, malware analysis, 10+ CTF writeups. Nearly there!'",ai:"Claude: generate a career highlights summary from your portfolio",project:""},
+// Phase 4
+{d:85,p:4,w:13,topic:"Incident Response",sub:"IR Simulation 1",activity:"Simulate phishing → credential theft incident end-to-end in your lab",resource:"TryHackMe: IR Module",resUrl:"https://tryhackme.com/module/incident-response-and-forensics",github:"Add ir-simulations/phishing-credential-theft/report.md",linkedin:"'Phase 4 starts! Full Incident Response simulations. This is what SOC analysts actually do. #IR #SOC'",ai:"Ask Claude to roleplay as IR team lead — guide you through the simulation",project:""},
+{d:86,p:4,w:13,topic:"Incident Response",sub:"Containment Lab",activity:"Network isolation, account lockout, host quarantine procedures",resource:"NIST SP 800-61",resUrl:"https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r2.pdf",github:"Add ir-simulations/containment-procedures.md",linkedin:"",ai:"Use Claude to review your containment decisions and suggest improvements",project:""},
+{d:87,p:4,w:13,topic:"Incident Response",sub:"IR Simulation 2",activity:"Ransomware IR simulation — detect patient zero, isolate, begin recovery",resource:"TryHackMe: IR Module",resUrl:"https://tryhackme.com/module/incident-response-and-forensics",github:"Add ir-simulations/ransomware-ir/report.md",linkedin:"'Ransomware IR sim complete! Traced patient zero, isolated hosts, began recovery. Full writeup posted! #Ransomware'",ai:"Ask Claude: 'What questions does an IR analyst ask at each NIST phase?'",project:"IR Simulation Reports"},
+{d:88,p:4,w:13,topic:"Incident Response",sub:"Post-Incident Report",activity:"Write executive + technical post-incident report for your simulation",resource:"SANS IR Templates",resUrl:"https://www.sans.org/score/incident-forms/",github:"Add post-incident-report-template.md",linkedin:"",ai:"Claude: generate an executive summary suitable for a CISO audience",project:""},
+{d:89,p:4,w:13,topic:"Incident Response",sub:"Lessons Learned",activity:"Run a lessons-learned session simulation, build LL framework",resource:"NIST SP 800-61",resUrl:"https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r2.pdf",github:"Add lessons-learned-framework.md",linkedin:"'Lessons learned sessions are as important as the response itself. Created my LL framework! #IR'",ai:"Ask Perplexity: 'Best practices for post-incident lessons learned sessions'",project:""},
+{d:90,p:4,w:13,topic:"Incident Response",sub:"IR Metrics",activity:"MTTD, MTTR, containment rate — build metrics dashboard from your simulations",resource:"Your IR Reports",resUrl:"https://www.sans.org/score/incident-forms/",github:"Add ir-metrics-tracker.md with your simulated metrics",linkedin:"",ai:"Copilot: build a Python IR metrics tracking and visualization script",project:""},
+{d:91,p:4,w:13,topic:"Incident Response",sub:"Week 13 Review",activity:"Package 3 IR simulation reports into portfolio with README",resource:"All Week 13 Resources",resUrl:"https://tryhackme.com/module/incident-response-and-forensics",github:"Commit ir-simulations/ folder with all 3 reports",linkedin:"'Week 13 done! 3 full IR simulations documented. Professional reports on GitHub! #IR'",ai:"",project:""},
+{d:92,p:4,w:14,topic:"Threat Hunting",sub:"Hunt: PowerShell Abuse",activity:"Hunt for malicious PowerShell: encoded commands, download cradles, LOLBAS",resource:"SANS Threat Hunting",resUrl:"https://www.sans.org/blog/sans-threat-hunting-resources/",github:"Add threat-hunts/hunt-powershell-abuse.md with SPL queries",linkedin:"'Advanced threat hunting! Hunting PowerShell abuse — attackers love LOLBins. Found 5 suspicious processes! #ThreatHunting'",ai:"Ask Claude: 'Generate Splunk SPL queries for detecting malicious PowerShell use'",project:""},
+{d:93,p:4,w:14,topic:"Threat Hunting",sub:"Hunt: Lateral Movement",activity:"Detect pass-the-hash, PSExec, WMI — build detection for each",resource:"TryHackMe: Threat Hunting",resUrl:"https://tryhackme.com/room/introductiontothreatem",github:"Add threat-hunts/hunt-lateral-movement.md",linkedin:"",ai:"GitHub Copilot: write lateral movement detection queries for Splunk and KQL",project:""},
+{d:94,p:4,w:14,topic:"Threat Hunting",sub:"Hunt: Data Exfiltration",activity:"Detect DNS tunneling, large HTTPS transfers, cloud storage exfil",resource:"Splunk BOTS",resUrl:"https://bots.splunk.com/",github:"Add threat-hunts/hunt-data-exfiltration.md",linkedin:"'Data exfil hunt — DNS tunneling is sneaky but findable. Built detection + wrote the blog post! #DataExfiltration'",ai:"Use Claude to review your hunting methodology",project:"Advanced Threat Hunt Reports"},
+{d:95,p:4,w:14,topic:"Threat Hunting",sub:"Hunt: LOLBins",activity:"LOLBAS detection — certutil, mshta, regsvr32 abuse patterns",resource:"LOLBAS Project",resUrl:"https://lolbas-project.github.io/",github:"Add threat-hunts/hunt-lolbins.md",linkedin:"",ai:"Ask Perplexity: 'Recent LOLBins abuse techniques used by ransomware groups in 2024'",project:""},
+{d:96,p:4,w:14,topic:"Threat Hunting",sub:"Hunt Portfolio",activity:"Write all 4 hunt reports in professional format with hypotheses",resource:"All Hunt Resources",resUrl:"https://attack.mitre.org/",github:"Commit threat-hunting-portfolio/ with 4 reports + README",linkedin:"'Published Threat Hunting Portfolio! 4 complete hunt reports with hypotheses, queries, findings. #ThreatHunting'",ai:"Claude: improve your hunt report structure to professional standard",project:""},
+{d:97,p:4,w:14,topic:"Threat Hunting",sub:"Detection-as-Code",activity:"Build GitHub Actions CI/CD pipeline to test Sigma rules automatically",resource:"GitHub Actions",resUrl:"https://docs.github.com/en/actions",github:"Add .github/workflows/detection-test.yml to your repo",linkedin:"",ai:"GitHub Copilot: build a complete detection testing pipeline",project:"Detection-as-Code Pipeline"},
+{d:98,p:4,w:14,topic:"Threat Hunting",sub:"Week 14 Review",activity:"4 hunts done, detection pipeline live, review everything",resource:"All Week 14 Resources",resUrl:"https://attack.mitre.org/",github:"Commit week14-summary.md",linkedin:"'Week 14 complete! 4 advanced threat hunts, detection-as-code pipeline running. Next level! #DetectionEngineering'",ai:"",project:""},
+{d:99,p:4,w:15,topic:"Capstone",sub:"Capstone Planning",activity:"Design your full SOC simulation environment — attack plan + detection plan",resource:"Your Home Lab",resUrl:"https://www.virtualbox.org/wiki/Downloads",github:"Add capstone/README.md with scope, architecture, attack plan",linkedin:"'Starting CAPSTONE! Full SOC environment simulation with real attack scenarios. #Capstone #SOC'",ai:"Ask Claude to help design your capstone architecture and scope",project:""},
+{d:100,p:4,w:15,topic:"Capstone",sub:"Attack Simulation",activity:"Run Atomic Red Team attacks against your lab — document every action",resource:"Atomic Red Team",resUrl:"https://github.com/redcanaryco/atomic-red-team",github:"Add capstone/attack-simulation-log.md with all actions taken",linkedin:"",ai:"Use Claude as red team advisor for attack planning",project:""},
+{d:101,p:4,w:15,topic:"Capstone",sub:"Detection & Response",activity:"Detect every attack from Day 100, write SIEM rules, respond formally",resource:"Your Full Lab",resUrl:"https://www.virtualbox.org/wiki/Downloads",github:"Add capstone/detection-rules/ and capstone/response-actions.md",linkedin:"'Capstone Day 3: attacked my own lab, then detected every attack. Full SIEM coverage! #RedTeam #BlueTeam'",ai:"Copilot: generate detection rules for each attack technique",project:""},
+{d:102,p:4,w:15,topic:"Capstone",sub:"Forensics Analysis",activity:"Full forensic investigation of your compromised VM — build timeline",resource:"Autopsy + Volatility",resUrl:"https://www.autopsy.com/download/",github:"Add capstone/forensics-investigation-report.md",linkedin:"",ai:"Ask Claude: 'Guide me through a complete forensic investigation workflow'",project:"Capstone: Full SOC Simulation"},
+{d:103,p:4,w:15,topic:"Capstone",sub:"Final IR Report",activity:"Write executive summary + full technical report for your capstone",resource:"SANS Templates",resUrl:"https://www.sans.org/score/incident-forms/",github:"Add capstone/final-report.md — your flagship document",linkedin:"'Capstone final report done! Executive summary for management + technical for IR team. #IR'",ai:"Claude: edit executive summary for senior management audience",project:""},
+{d:104,p:4,w:15,topic:"Capstone",sub:"Video Demo",activity:"Record 5-minute walkthrough of your lab, attack, and response",resource:"OBS Studio",resUrl:"https://obsproject.com/",github:"Add capstone/demo-video-link.md with YouTube/Loom link",linkedin:"",ai:"Use Perplexity: 'How to present security findings to a non-technical audience'",project:""},
+{d:105,p:4,w:15,topic:"Capstone",sub:"Week 15 Review",activity:"Capstone 90% complete — review, refine, share draft with peers",resource:"All Phase 4 Resources",resUrl:"https://tryhackme.com/path/outline/soclevel1",github:"Commit capstone/ folder with all deliverables",linkedin:"'🔥 Capstone 90% done! Full SOC simulation: attack → detect → respond → report. Demo dropping soon!'",ai:"",project:""},
+{d:106,p:4,w:16,topic:"Career",sub:"Security+ Plan",activity:"Review Security+ objectives, map your skills, identify gaps",resource:"Professor Messer Security+",resUrl:"https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",github:"Add career/security-plus-study-plan.md",linkedin:"'Final week! Planning cert path: Security+ then CySA+. Here's my study plan! #SecurityPlus'",ai:"Ask Claude: 'Most efficient Security+ study strategy for someone with 4 months hands-on experience'",project:""},
+{d:107,p:4,w:16,topic:"Career",sub:"CySA+ Overview",activity:"Review CySA+ objectives, compare to your skills, build gap analysis",resource:"CompTIA CySA+",resUrl:"https://www.comptia.org/certifications/cybersecurity-analyst",github:"Add career/cysa-gap-analysis.md",linkedin:"",ai:"Ask Perplexity: 'CySA+ vs GCIA vs GCIH — which to pursue first for SOC role?'",project:""},
+{d:108,p:4,w:16,topic:"Career",sub:"LinkedIn Optimization",activity:"Optimize LinkedIn headline, summary, skills, featured projects section",resource:"LinkedIn Learning",resUrl:"https://www.linkedin.com/learning/",github:"N/A — focus entirely on LinkedIn optimization",linkedin:"'LinkedIn profile optimized for SOC Analyst roles! All projects and skills added. Open to opportunities! #OpenToWork'",ai:"Ask Claude to review your LinkedIn headline and About section",project:""},
+{d:109,p:4,w:16,topic:"Career",sub:"Portfolio Review",activity:"Final GitHub cleanup — README, project descriptions, broken links",resource:"Your Full Portfolio",resUrl:"https://github.com/",github:"Update main README with complete portfolio index + skill matrix",linkedin:"",ai:"Claude: generate a killer GitHub profile README that stands out",project:""},
+{d:110,p:4,w:16,topic:"Career",sub:"Job Applications",activity:"Apply to 5 junior SOC Analyst positions — customize each application",resource:"LinkedIn Jobs",resUrl:"https://www.linkedin.com/jobs/",github:"Add career/job-application-tracker.md",linkedin:"'Applied to my first 5 SOC Analyst positions today! 4 months of work comes down to this. #JobSearch #SOCAnalyst'",ai:"Use Claude to tailor your cover letter and resume for each specific job",project:""},
+{d:111,p:4,w:16,topic:"Career",sub:"Interview Prep",activity:"Practice 25 common SOC interview questions with STAR method answers",resource:"Daniel Miessler Security Resources",resUrl:"https://danielmiessler.com/study/security-fundamentals/",github:"Add career/interview-prep-notes.md with your answers",linkedin:"",ai:"Ask Claude to conduct a full mock SOC analyst interview",project:""},
+{d:112,p:4,w:16,topic:"Journey Complete!",sub:"MISSION ACCOMPLISHED",activity:"Review everything, celebrate, plan next 4 months of growth",resource:"Your Full Portfolio",resUrl:"https://github.com/",github:"Commit final-reflection.md — your complete 112-day journey summary",linkedin:"'🏆 112 DAYS. ZERO TO SOC ANALYST. Here's EVERYTHING I built in 4 months with 1hr/day... (MEGA THREAD)'",ai:"Use Claude to generate your complete journey highlight reel",project:""},
+];
+
+const PROJECTS = [
+{n:1,name:"Ports & Services Cheatsheet",phase:"Phase 1",days:"Day 5",skills:"Networking, Port Analysis, Documentation",tools:["nmap","bash","markdown"],diff:"⭐⭐",li:true,notes:"Foundation reference doc — shows networking depth"},
+{n:2,name:"Bash System Monitor Script",phase:"Phase 1",days:"Day 12",skills:"Bash Scripting, Linux, Automation",tools:["bash","cron","linux"],diff:"⭐⭐⭐",li:true,notes:"Automates system info collection"},
+{n:3,name:"Home Lab Setup",phase:"Phase 1",days:"Day 27",skills:"Virtualization, Network Segmentation, Lab Design",tools:["VirtualBox","Kali","Windows Server","pfSense"],diff:"⭐⭐⭐⭐",li:true,notes:"Foundation for all future labs — major post"},
+{n:4,name:"Password Cracking Lab",phase:"Phase 2",days:"Day 33",skills:"Password Security, Hash Analysis, Offensive Awareness",tools:["Hashcat","John the Ripper"],diff:"⭐⭐⭐",li:true,notes:"Shows offensive security knowledge"},
+{n:5,name:"SIEM Dashboard",phase:"Phase 2",days:"Day 40",skills:"SIEM, Log Analysis, Visualization, Detection",tools:["Splunk","ELK","Kibana"],diff:"⭐⭐⭐⭐",li:true,notes:"Flagship portfolio piece — major post"},
+{n:6,name:"Threat Intel Feed Integration",phase:"Phase 2",days:"Day 46",skills:"Threat Intelligence, API Integration, IOC Management",tools:["Python","OTX API","MISP"],diff:"⭐⭐⭐⭐",li:true,notes:"Shows automation and development skills"},
+{n:7,name:"Phishing IR Playbook",phase:"Phase 2",days:"Day 51",skills:"Incident Response, Documentation, Process Design",tools:["Markdown","NIST 800-61"],diff:"⭐⭐⭐",li:true,notes:"Shows IR methodology and professional writing"},
+{n:8,name:"Malware Analysis Reports",phase:"Phase 3",days:"Days 71–76",skills:"Malware Analysis, DFIR, Report Writing, YARA",tools:["Any.run","Volatility","FLOSS","YARA"],diff:"⭐⭐⭐⭐⭐",li:true,notes:"3 full malware analysis reports — major portfolio piece"},
+{n:9,name:"SOC Metrics Tracker",phase:"Phase 3",days:"Day 61",skills:"SOC Operations, KPIs, Data Analysis",tools:["Python","Splunk"],diff:"⭐⭐⭐",li:true,notes:"Shows SOC operations business acumen"},
+{n:10,name:"CTF Writeup Portfolio",phase:"Phase 3",days:"Days 78–82",skills:"Multi-domain Security, Problem Solving, Documentation",tools:["Multiple CTF tools","Splunk","Wireshark"],diff:"⭐⭐⭐⭐",li:true,notes:"5+ writeups showing technical breadth"},
+{n:11,name:"Custom Detection Rules Library",phase:"Phase 3",days:"Day 66",skills:"Detection Engineering, Sigma, SIEM",tools:["Sigma","Splunk SPL","KQL"],diff:"⭐⭐⭐⭐",li:true,notes:"Shows detection engineering expertise"},
+{n:12,name:"Advanced Threat Hunt Reports",phase:"Phase 4",days:"Days 92–96",skills:"Threat Hunting, Advanced SIEM, ATT&CK",tools:["Splunk","SIEM","ATT&CK Navigator"],diff:"⭐⭐⭐⭐⭐",li:true,notes:"4 hunt reports with full methodologies"},
+{n:13,name:"Detection-as-Code Pipeline",phase:"Phase 4",days:"Day 97",skills:"DevSecOps, CI/CD, Detection Engineering, Automation",tools:["GitHub Actions","Sigma","Python"],diff:"⭐⭐⭐⭐⭐",li:true,notes:"Shows modern engineering mindset — rare skill"},
+{n:14,name:"CAPSTONE: Full SOC Simulation",phase:"Phase 4",days:"Days 99–104",skills:"End-to-end SOC: Attack, Detect, Respond, Report",tools:["Atomic Red Team","Splunk","Autopsy","Volatility","All tools"],diff:"⭐⭐⭐⭐⭐",li:true,notes:"THE crown jewel — your complete portfolio centerpiece"},
+];
+
+const RESOURCES = [
+{cat:"Networking",name:"Professor Messer Network+",url:"https://www.professormesser.com/network-plus/n10-008/n10-008-video/n10-008-training-course/",type:"Video Course",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Networking",name:"NetworkChuck YouTube",url:"https://www.youtube.com/@NetworkChuck",type:"Video",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Networking",name:"SubnettingPractice.com",url:"https://subnettingpractice.com/",type:"Practice",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐"},
+{cat:"Linux",name:"OverTheWire Bandit",url:"https://overthewire.org/wargames/bandit/",type:"CTF/Wargame",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Linux",name:"Linux Journey",url:"https://linuxjourney.com/",type:"Interactive",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐"},
+{cat:"Windows",name:"TryHackMe Windows Fundamentals",url:"https://tryhackme.com/module/windows-fundamentals",type:"Platform",phase:"Phase 1",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Windows",name:"Microsoft Learn PowerShell",url:"https://learn.microsoft.com/en-us/powershell/",type:"Course",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐"},
+{cat:"Windows",name:"Microsoft Sysinternals",url:"https://learn.microsoft.com/en-us/sysinternals/",type:"Tool Suite",phase:"Phase 1",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"SIEM",name:"Splunk Free Training",url:"https://education.splunk.com/catalog?category=free-courses",type:"Course",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"SIEM",name:"Splunk BOTS Dataset",url:"https://bots.splunk.com/",type:"CTF Dataset",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"SIEM",name:"Elastic SIEM",url:"https://www.elastic.co/security",type:"Platform",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐"},
+{cat:"Threat Intel",name:"MITRE ATT&CK Framework",url:"https://attack.mitre.org/",type:"Reference",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Threat Intel",name:"AlienVault OTX",url:"https://otx.alienvault.com/",type:"Platform",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Threat Intel",name:"VirusTotal",url:"https://www.virustotal.com/",type:"Tool",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Threat Intel",name:"Any.run Sandbox",url:"https://any.run/",type:"Sandbox",phase:"Phase 2",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Threat Intel",name:"OSINT Framework",url:"https://osintframework.com/",type:"Reference",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐"},
+{cat:"Threat Intel",name:"YARA Documentation",url:"https://virustotal.github.io/yara/",type:"Docs",phase:"Phase 2",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"IR & Forensics",name:"NIST SP 800-61",url:"https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r2.pdf",type:"PDF Guide",phase:"Phase 2–4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"IR & Forensics",name:"Volatility Framework",url:"https://www.volatilityfoundation.org/",type:"Tool",phase:"Phase 2–4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"IR & Forensics",name:"Autopsy",url:"https://www.autopsy.com/download/",type:"Tool",phase:"Phase 2–4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"IR & Forensics",name:"Malware Traffic Analysis",url:"https://malware-traffic-analysis.net/",type:"Practice",phase:"Phase 2–4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"CTF Platforms",name:"TryHackMe",url:"https://tryhackme.com/",type:"Platform",phase:"All",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"CTF Platforms",name:"Blue Team Labs Online",url:"https://blueteamlabs.online/",type:"Platform",phase:"Phase 3",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"CTF Platforms",name:"LetsDefend",url:"https://letsdefend.io/",type:"Platform",phase:"Phase 3",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"CTF Platforms",name:"HackTheBox",url:"https://www.hackthebox.com/",type:"Platform",phase:"Phase 3–4",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Detection",name:"Sigma Rules (GitHub)",url:"https://github.com/SigmaHQ/sigma",type:"Repo",phase:"Phase 3–4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Detection",name:"Atomic Red Team",url:"https://github.com/redcanaryco/atomic-red-team",type:"Tool",phase:"Phase 4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"Detection",name:"LOLBAS Project",url:"https://lolbas-project.github.io/",type:"Reference",phase:"Phase 4",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"AI Tools",name:"Claude AI",url:"https://claude.ai/",type:"AI Tool",phase:"All",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"AI Tools",name:"ChatGPT",url:"https://chatgpt.com/",type:"AI Tool",phase:"All",cost:"FREE",stars:"⭐⭐⭐⭐⭐"},
+{cat:"AI Tools",name:"GitHub Copilot",url:"https://github.com/features/copilot",type:"AI Tool",phase:"All",cost:"FREE*",stars:"⭐⭐⭐⭐⭐"},
+{cat:"AI Tools",name:"Perplexity AI",url:"https://www.perplexity.ai/",type:"AI Tool",phase:"All",cost:"FREE",stars:"⭐⭐⭐⭐"},
+];
+
+const LI_POSTS = [
+{num:1,day:"Day 1",type:"🚀 Journey Start",hook:"I'm starting my cybersecurity journey today!",body:`I'm starting my #cybersecurity journey today!
+
+Goal: Become a SOC Analyst in 4 months, 1 hour/day.
+
+Here's my roadmap:
+✅ Month 1: Networking & Linux foundations
+✅ Month 2: SIEM & Threat Intelligence  
+✅ Month 3: SOC Operations & Malware Analysis
+✅ Month 4: Incident Response & Capstone
+
+I'll be documenting everything publicly on GitHub.
+
+If you're on a similar journey, let's connect! 👇
+
+#SOCAnalyst #IncidentResponse #LearningInPublic #CareerChange`},
+{num:2,day:"Day 5",type:"📊 First Project",hook:"Built my first security tool today!",body:`Built my first security project today!
+
+🔍 Ports & Services Cheatsheet
+
+This quick-reference doc maps:
+• All critical ports (20-443+)
+• Services running behind each port
+• Why attackers specifically target them
+
+Attacking a network without knowing ports is like being blindfolded. Now I can see!
+
+Full project on GitHub [link in comments]
+
+What's your most-referenced port number?
+
+#Networking #CyberSecurity #SOC #Nmap #OpenSource`},
+{num:3,day:"Day 28",type:"🎯 Phase 1 Done",hook:"Phase 1 COMPLETE. Here's everything I built.",body:`🎉 PHASE 1 COMPLETE!
+
+28 days. 28 hours. Here's what I built:
+
+📚 LEARNED:
+• Full networking stack (OSI → TCP/IP → routing)
+• Linux command line & bash scripting
+• Windows security, Event IDs & Active Directory
+• Wireshark, nmap, Snort IDS
+
+🛠️ BUILT:
+• Home lab (Kali + Windows + Splunk)
+• Ports cheatsheet (GitHub)
+• Bash monitoring script
+• 15 markdown documentation files
+
+📌 GitHub: [your link]
+
+Phase 2 starts tomorrow: SIEM & Threat Intelligence.
+
+Who else is on a self-study cybersecurity journey?
+
+#CyberSecurity #Phase1Complete #HomeLab #LearningInPublic`},
+{num:4,day:"Day 40",type:"📊 SIEM Dashboard",hook:"I built a live security monitoring dashboard!",body:`I built a live security monitoring dashboard today! 📊
+
+Using Splunk in my home lab, I can now see:
+🚨 Failed login attempts in real time
+🌐 Unusual outbound connections
+👤 New privileged account creation
+📁 Sensitive file access events
+
+This is exactly what SOC analysts stare at all day.
+
+Key insight: MOST alerts are false positives. The skill is identifying the 1% that's actually malicious.
+
+Dashboard screenshots on GitHub [link]
+
+What's your SIEM of choice?
+
+#Splunk #SIEM #SOC #ThreatDetection #SecurityDashboard`},
+{num:5,day:"Day 56",type:"🎯 Phase 2 Done",hook:"SIEM, threat intel, and IR basics mastered!",body:`🎉 PHASE 2 COMPLETE!
+
+Here's what month 2 delivered:
+
+📚 MASTERED:
+• Splunk SPL queries & detection dashboards
+• ELK Stack deployment & Kibana
+• MITRE ATT&CK framework mapping
+• OSINT & threat intelligence feeds
+• YARA rule writing
+• Memory forensics with Volatility
+
+🛠️ PROJECTS ON GITHUB:
+1. SIEM Dashboard (10+ detection rules)
+2. Threat Intel feed integration script
+3. Phishing IR Playbook
+4. Malware sandbox analysis report
+
+2 months in. Halfway done.
+
+GitHub: [link]
+
+#Phase2Complete #SIEM #ThreatIntelligence #IncidentResponse`},
+{num:6,day:"Day 73",type:"🦠 Malware Analysis",hook:"Analyzed WannaCry ransomware in a safe sandbox.",body:`I analyzed WannaCry ransomware today. Here's what I found. 🦠
+
+In a safe Any.run sandbox, I traced:
+
+🔍 Static Analysis:
+• PE header anomalies indicating packing
+• Hardcoded SMB exploit strings
+• Kill switch domain check
+
+⚡ Dynamic Analysis:
+• EternalBlue SMB exploit execution
+• Shadow copy deletion commands
+• AES-128 file encryption pattern
+• C2 callback attempts
+
+Key lesson: WannaCry's kill switch was a single unregistered domain. One $10 registration stopped it.
+
+Never underestimate patching — MS17-010 was patched before WannaCry launched.
+
+Full analysis on GitHub: [link]
+
+#MalwareAnalysis #WannaCry #Ransomware #CyberSecurity #DFIR`},
+{num:7,day:"Day 84",type:"🎯 Phase 3 Done",hook:"SOC ops, malware analysis, detection engineering!",body:`🎉 PHASE 3 COMPLETE! 84 days in.
+
+Portfolio after 3 months:
+
+📁 GITHUB:
+✅ Malware Analysis Reports (3 complete)
+✅ Custom Detection Rules (Sigma + SPL)
+✅ CTF Writeups (10+)
+✅ Threat Hunting Reports
+✅ SOC Metrics Dashboard
+
+🎓 SKILLS:
+• Full SIEM operations (Splunk + ELK)
+• Malware static + dynamic analysis
+• Threat hunting methodology
+• Detection engineering (Sigma)
+• Complete incident triage process
+
+Phase 4 starts tomorrow: FULL Incident Response simulations.
+
+GitHub: [link]
+
+#Phase3Complete #SOCAnalyst #Portfolio #CyberSecurity`},
+{num:8,day:"Day 87",type:"🚨 IR Simulation",hook:"Ran a full ransomware IR simulation. Here's the timeline.",body:`Ransomware IR simulation complete. Here's the full timeline. 🚨
+
+T+0:00 — Alert triggered: unusual file encryption events
+T+0:05 — Confirmed ransomware via SIEM correlation
+T+0:08 — Identified patient zero (phishing email Day-2)
+T+0:12 — Isolated infected hosts from network
+T+0:20 — Blocked C2 IPs at firewall
+T+0:35 — Scope assessment: 3 hosts affected
+T+1:10 — Recovery from clean backups initiated
+T+2:30 — Systems restored, monitoring enhanced
+T+3:00 — Post-incident report drafted
+
+MTTD: 5 minutes
+MTTR: 2.5 hours
+
+Full report + playbook on GitHub: [link]
+
+#Ransomware #IncidentResponse #SOC #DFIR #IR`},
+{num:9,day:"Day 112",type:"🏆 Journey Complete",hook:"112 days. Zero to SOC Analyst. Here's everything.",body:`🏆 I DID IT. 112 DAYS. ZERO TO SOC ANALYST.
+
+Started: Zero cybersecurity knowledge
+Ended: Full SOC + IR portfolio ready for interviews
+
+📊 THE NUMBERS:
+• 112 hours of focused learning
+• 14 GitHub projects
+• 10+ CTF writeups
+• 4 incident response simulations
+• 3 malware analysis reports
+• 1 detection-as-code pipeline
+• 2 threat hunting portfolios
+
+🛠️ TOOLS MASTERED:
+Splunk · ELK · Wireshark · Nmap · Volatility · Autopsy · Sigma · YARA · Metasploit · Atomic Red Team · Python · Bash
+
+📌 FULL PORTFOLIO: [GitHub Link]
+
+If I can do this in 4 months with 1 hour/day, YOU can too.
+
+Save this post if you want to start the same journey. 👇
+
+Thread below with full breakdown...
+
+#CyberSecurity #SOCAnalyst #IncidentResponse #Journey #LearningInPublic #Portfolio #CareerChange`},
+];
+
+const AI_TOOLS = [
+{icon:"🤖",name:"Claude AI",use:"Explain complex concepts, review your code and scripts, generate study summaries, improve report writing, mock interview practice, and roleplay IR scenarios.",cost:"FREE*",costClass:"free-tier",url:"https://claude.ai/",tip:"Paste your logs/code and ask Claude to 'think like a SOC analyst reviewing this'"},
+{icon:"💬",name:"ChatGPT",use:"Quiz yourself on topics, generate practice questions, explain attack techniques, and debug scripts with detailed explanations.",cost:"FREE",costClass:"free",url:"https://chatgpt.com/",tip:"Use: 'Give me 10 interview questions a SOC analyst should answer and quiz me'"},
+{icon:"⌨️",name:"GitHub Copilot",use:"AI code suggestions for Python security scripts, SPL queries, Sigma rules, automation scripts, and bash tools.",cost:"FREE*",costClass:"free-tier",url:"https://github.com/features/copilot",tip:"Free for students. Use it daily for all your scripts and detections"},
+{icon:"🔍",name:"Perplexity AI",use:"Fast research on CVEs, recent attack techniques, tool comparisons, and threat intelligence with cited sources.",cost:"FREE",costClass:"free",url:"https://www.perplexity.ai/",tip:"Great for 'What are the latest TTPs used by [ransomware group]?'"},
+{icon:"🧠",name:"NotebookLM",use:"Upload NIST PDFs, SANS guides, and your own notes — then ask questions and generate study summaries from your own material.",cost:"FREE",costClass:"free",url:"https://notebooklm.google.com/",tip:"Upload all your phase notes and ask it to create a quiz for you"},
+];
+
+const COMMITS = [
+{type:"docs",cls:"ct-docs",msg:"docs(phase1): add day-3-wireshark-analysis.md with captured IOCs"},
+{type:"feat",cls:"ct-feat",msg:"feat(scripts): add system-info.sh bash monitoring script"},
+{type:"docs",cls:"ct-docs",msg:"docs(labs): add wannacry-malware-analysis-report.md with full IOCs"},
+{type:"feat",cls:"ct-feat",msg:"feat(detection): add brute-force-sigma-rule.yml for failed logins"},
+{type:"docs",cls:"ct-docs",msg:"docs(ctf): add tryhackme-splunk-bots-writeup.md with methodology"},
+{type:"chore",cls:"ct-chore",msg:"chore(lab): update snort-rules.conf with new C2 detection patterns"},
+{type:"feat",cls:"ct-feat",msg:"feat(siem): add kibana-soc-dashboard-config.json with 8 panels"},
+{type:"docs",cls:"ct-docs",msg:"docs: add phase2-complete.md with skills and projects summary"},
+];
+
+const CERTS = [
+{icon:"🔐",name:"CompTIA Security+",desc:"The essential entry-level cert. Covers everything from Phase 1-3 of this roadmap. Required for most SOC roles.",tag:"Entry Level",tagClass:"entry",url:"https://www.comptia.org/certifications/security"},
+{icon:"🔍",name:"CompTIA CySA+",desc:"Threat detection, analysis, and response. Directly maps to SOC Analyst work. Natural after Security+.",tag:"Mid Level",tagClass:"mid",url:"https://www.comptia.org/certifications/cybersecurity-analyst"},
+{icon:"⚔️",name:"GIAC GCIH",desc:"Incident Handler certification from SANS. Covers IR and forensics deeply. Highly respected by SOC teams.",tag:"Mid Level",tagClass:"mid",url:"https://www.giac.org/certifications/certified-incident-handler-gcih/"},
+{icon:"🧠",name:"GIAC GCIA",desc:"Network forensics and traffic analysis. Perfect follow-on for the network forensics skills from Phase 1-2.",tag:"Advanced",tagClass:"adv",url:"https://www.giac.org/certifications/certified-intrusion-analyst-gcia/"},
+{icon:"☁️",name:"AWS Security Specialty",desc:"Cloud SOC skills are in high demand. Take after your core SOC fundamentals are solid.",tag:"Advanced",tagClass:"adv",url:"https://aws.amazon.com/certification/certified-security-specialty/"},
+{icon:"🏆",name:"OSCP",desc:"Offensive Security Certified Professional. Understanding attacker perspective massively improves detection skills.",tag:"Advanced",tagClass:"adv",url:"https://www.offensive-security.com/pwk-oscp/"},
+];
+
+// ─── STORAGE ───────────────────────────────────────────────────
+function getCompleted(){try{return JSON.parse(localStorage.getItem('soc_done')||'[]');}catch{return[];}}
+function toggleDay(d){let done=getCompleted();const idx=done.indexOf(d);if(idx>-1)done.splice(idx,1);else done.push(d);localStorage.setItem('soc_done',JSON.stringify(done));renderDays();updateProgress();}
+function isComplete(d){return getCompleted().includes(d);}
+
+function getLIPosted(){try{return JSON.parse(localStorage.getItem('soc_li')||'[]');}catch{return[];}}
+function toggleLI(n){let p=getLIPosted();const idx=p.indexOf(n);if(idx>-1)p.splice(idx,1);else p.push(n);localStorage.setItem('soc_li',JSON.stringify(p));renderLI();}
+
+// ─── RENDER DAYS ───────────────────────────────────────────────
+let currentFilter='all';let currentSearch='';
+function renderDays(){
+  const grid=document.getElementById('daysGrid');
+  const done=getCompleted();
+  const filtered=DAYS.filter(d=>{
+    if(currentFilter==='done') return done.includes(d.d);
+    if(currentFilter!=='all'&&currentFilter!=='done') return String(d.p)===currentFilter;
+    return true;
+  }).filter(d=>{
+    if(!currentSearch) return true;
+    const s=currentSearch.toLowerCase();
+    return d.topic.toLowerCase().includes(s)||d.sub.toLowerCase().includes(s)||
+      d.activity.toLowerCase().includes(s)||d.resource.toLowerCase().includes(s)||
+      (d.project&&d.project.toLowerCase().includes(s));
+  });
+  grid.innerHTML=filtered.map(d=>{
+    const dc=isComplete(d.d);
+    const pc=`p${d.p}`;
+    const phColor=['','#00d4ff','#a855f7','#00ff9d','#ff6b35'][d.p];
+    return `<div class="day-row ${pc} ${dc?'done':''}" id="row-${d.d}" onclick="toggleExpand(${d.d})">
+      <div class="day-check" onclick="event.stopPropagation();toggleDay(${d.d})" title="Mark complete">${dc?'✅':'☐'}</div>
+      <div class="day-num" style="color:${phColor}">D${d.d}</div>
+      <div class="day-phase-tag" style="color:${phColor}">PH${d.p} W${d.w}</div>
+      <div class="day-content">
+        <div class="day-topic">${d.topic} — ${d.sub}</div>
+        <div class="day-activity">${d.activity}</div>
+      </div>
+      <div class="day-expand">${d.project?`<span style="color:var(--yellow);font-size:.65rem">🚀 ${d.project}</span>`:'<span></span>'} ▾</div>
+      <div class="day-details">
+        <div class="detail-block highlight">
+          <div class="d-label">⚡ 1-Hour Activity</div>
+          <div class="d-val">${d.activity}</div>
+        </div>
+        <div class="detail-block">
+          <div class="d-label">📚 Free Resource</div>
+          <div class="d-val"><a href="${d.resUrl}" target="_blank" rel="noopener">${d.resource} ↗</a></div>
+        </div>
+        <div class="detail-block github">
+          <div class="d-label">🐙 GitHub Action</div>
+          <div class="d-val">${d.github}</div>
+        </div>
+        ${d.linkedin?`<div class="detail-block linkedin"><div class="d-label">💼 LinkedIn Post</div><div class="d-val">${d.linkedin}</div></div>`:''}
+        ${d.ai?`<div class="detail-block ai-tool"><div class="d-label">🤖 AI Tool Usage</div><div class="d-val">${d.ai}</div></div>`:''}
+        ${d.project?`<div class="detail-block"><div class="d-label">🚀 Project</div><div class="d-val" style="color:var(--yellow);font-weight:700">${d.project}</div></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  updateProgress();
+}
+
+function toggleExpand(d){
+  const row=document.getElementById(`row-${d}`);
+  if(!row) return;
+  const isExp=row.classList.contains('expanded');
+  document.querySelectorAll('.day-row.expanded').forEach(r=>r.classList.remove('expanded'));
+  if(!isExp) row.classList.add('expanded');
+}
+
+function filterPhase(p){
+  currentFilter=p;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  const btns=document.querySelectorAll('.filter-btn');
+  if(p==='all') btns[0].classList.add('active');
+  else if(p==='1') btns[1].classList.add('active');
+  else if(p==='2') btns[2].classList.add('active');
+  else if(p==='3') btns[3].classList.add('active');
+  else if(p==='4') btns[4].classList.add('active');
+  else if(p==='done') btns[5].classList.add('active');
+  renderDays();
+  document.getElementById('tracker').scrollIntoView({behavior:'smooth'});
+}
+
+function searchDays(v){currentSearch=v;renderDays();}
+
+function updateProgress(){
+  const done=getCompleted();
+  const pct=Math.round((done.length/112)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('progCount').textContent=done.length+' / 112 days';
+}
+
+// ─── RENDER PROJECTS ───────────────────────────────────────────
+function renderProjects(){
+  const grid=document.getElementById('projectsGrid');
+  const phColors=['','#00d4ff','#a855f7','#00ff9d','#ff6b35'];
+  grid.innerHTML=PROJECTS.map(p=>{
+    const phNum=p.phase.replace('Phase ','');
+    const phC=phColors[parseInt(phNum)]||'#00d4ff';
+    return `<div class="proj-card">
+      <div class="proj-num">${String(p.n).padStart(2,'0')}</div>
+      <div class="proj-phase-tag" style="color:${phC}">${p.phase} · ${p.days}</div>
+      <h3>${p.name}</h3>
+      <div class="proj-skills">${p.skills}</div>
+      <div class="proj-tools">${p.tools.map(t=>`<span class="tool-chip">${t}</span>`).join('')}</div>
+      <div class="proj-diff">${p.diff}</div>
+      ${p.li?'<div class="proj-linkedin">✓ LinkedIn post recommended</div>':''}
+      <div style="margin-top:.5rem;font-size:.8rem;color:var(--text3);line-height:1.4;">${p.notes}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── RENDER RESOURCES ──────────────────────────────────────────
+let resFilter='all';
+function renderResources(){
+  const tbody=document.getElementById('resourcesTbody');
+  const filtered=resFilter==='all'?RESOURCES:RESOURCES.filter(r=>r.cat===resFilter);
+  tbody.innerHTML=filtered.map((r,i)=>`<tr class="res-row" style="animation-delay:${i*.03}s">
+    <td><span class="res-cat-label">${r.cat}</span></td>
+    <td class="res-name">${r.name}</td>
+    <td><a class="res-link" href="${r.url}" target="_blank" rel="noopener">${new URL(r.url).hostname.replace('www.','')} ↗</a></td>
+    <td class="res-type">${r.type}</td>
+    <td class="res-phase">${r.phase}</td>
+    <td class="res-cost ${r.cost==='FREE'?'free':'free-tier'}">${r.cost}</td>
+    <td class="res-stars">${r.stars}</td>
+  </tr>`).join('');
+}
+function filterRes(cat){
+  resFilter=cat;
+  document.querySelectorAll('.res-cat-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderResources();
+}
+
+// ─── RENDER LINKEDIN ───────────────────────────────────────────
+function renderLI(){
+  const grid=document.getElementById('liGrid');
+  const posted=getLIPosted();
+  grid.innerHTML=LI_POSTS.map(p=>{
+    const isPosted=posted.includes(p.num);
+    return `<div class="li-card" id="li-${p.num}">
+      <div class="li-card-header">
+        <span class="li-day-badge">${p.day}</span>
+        <span class="li-type">${p.type}</span>
+      </div>
+      <div class="li-hook">${p.hook}</div>
+      <div class="li-preview" id="lip-${p.num}">${p.body.replace(/\n/g,'<br>')}</div>
+      <div class="li-actions">
+        <button class="li-expand-btn" onclick="expandLI(${p.num})">Read full ▾</button>
+        <button class="li-copy-btn" onclick="copyLI(${p.num})">Copy</button>
+        <span class="li-posted" onclick="toggleLI(${p.num})" title="Mark as posted">${isPosted?'✅':'☐'}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function expandLI(n){
+  const el=document.getElementById(`lip-${n}`);
+  el.classList.toggle('expanded');
+  el.parentElement.querySelector('.li-expand-btn').textContent=el.classList.contains('expanded')?'Collapse ▴':'Read full ▾';
+}
+function copyLI(n){
+  const post=LI_POSTS.find(p=>p.num===n);
+  if(!post) return;
+  navigator.clipboard.writeText(post.body).then(()=>showToast());
+}
+
+// ─── RENDER AI TOOLS ───────────────────────────────────────────
+function renderAI(){
+  const grid=document.getElementById('aiGrid');
+  grid.innerHTML=AI_TOOLS.map(t=>`<div class="ai-card">
+    <div class="ai-icon">${t.icon}</div>
+    <h3>${t.name}</h3>
+    <div class="ai-use">${t.use}</div>
+    <span class="ai-cost ${t.costClass}">${t.cost}</span>
+    <div style="margin-top:.6rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--text3);border-left:2px solid var(--purple);padding-left:.6rem;line-height:1.5;">${t.tip}</div>
+    <a href="${t.url}" target="_blank" rel="noopener">Open ${t.name} ↗</a>
+  </div>`).join('');
+}
+
+// ─── RENDER GITHUB ─────────────────────────────────────────────
+function renderGitHub(){
+  const list=document.getElementById('commitList');
+  list.innerHTML=COMMITS.map(c=>`<div class="commit-item">
+    <span class="commit-type ${c.cls}">${c.type}</span>
+    <span class="commit-msg">${c.msg}</span>
+  </div>`).join('');
+}
+
+// ─── RENDER CERTS ──────────────────────────────────────────────
+function renderCerts(){
+  const grid=document.getElementById('certGrid');
+  grid.innerHTML=CERTS.map(c=>`<div class="cert-card">
+    <div class="cert-icon">${c.icon}</div>
+    <h3>${c.name}</h3>
+    <p>${c.desc}</p>
+    <span class="cert-tag ${c.tagClass}">${c.tag}</span>
+    <a href="${c.url}" target="_blank" rel="noopener" style="display:block;margin-top:.8rem;font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--cyan);text-decoration:none;">Learn More ↗</a>
+  </div>`).join('');
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ─── FLOATING NAV ──────────────────────────────────────────────
+const sections=['hero','phases','tracker','projects','resources','linkedin','ai-tools','github','certs'];
+window.addEventListener('scroll',()=>{
+  const dots=document.querySelectorAll('.fn-dot');
+  let current='hero';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=200) current=id;
+  });
+  dots.forEach((d,i)=>{
+    d.classList.toggle('active',sections[i]===current);
+  });
+});
+document.querySelectorAll('.fn-dot').forEach((dot,i)=>{
+  dot.addEventListener('click',()=>{
+    document.getElementById(sections[i]).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// ─── REVEAL ON SCROLL ──────────────────────────────────────────
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ─── INIT ──────────────────────────────────────────────────────
+renderDays();
+renderProjects();
+renderResources();
+renderLI();
+renderAI();
+renderGitHub();
+renderCerts();
+updateProgress();
+// Re-observe after render
+setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));},100);
+</script>
+</body>
+</html>
